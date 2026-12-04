@@ -29,7 +29,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.14**, updated 2026-10-20 (§14: UTC, ISO
+This document is **version 2.15**, updated 2026-12-03 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -295,6 +295,91 @@ builds will fail to link.
 > especially `-flto`, `-march=native`, or PGO — verify whether the
 > target OS requires supplementary flags or alternative linker
 > selection. Document the OS-specific requirements alongside the flags.
+
+### §3.2.2 — Optimization Flags Never Weaken Runtime Checks
+
+A performance flag that switches off a runtime check in a test build
+turns Priority 2 against Priority 1: the suite still passes, and passes
+*because* the defect it exists to catch is no longer reported. In Rust
+the checks at stake are **arithmetic overflow checks** (a value that
+exceeds its type panics instead of silently wrapping) and **debug
+assertions** (`debug_assert!`). Both are on in a `dev` or `test` build
+and off in a `release` build, and both are the cheapest detector there
+is for the integer and bounds defects that fuzzing otherwise finds
+later.
+
+**The mechanism.** Cargo passes `-C debug-assertions` and
+`-C overflow-checks` to `rustc` only when a profile’s value differs from
+what `rustc` would choose by itself for that profile’s own `opt-level`.
+For `dev` and `test` (`opt-level = 0`, checks on) it therefore passes
+neither. `rustc` derives both checks from the optimization level it is
+finally given, and `RUSTFLAGS` is appended after Cargo’s own arguments —
+so a host-wide `RUSTFLAGS="-C opt-level=3"` silently turns both checks
+off in every `cargo test` on that host. Pinning `overflow-checks = true`
+in `[profile.test]` does **not** protect against it: the pinned value
+equals Cargo’s default, so Cargo still omits the flag. (Verified on
+`rustc` 1.97 / Cargo; an optimization level set through a Cargo profile
+rather than through `RUSTFLAGS` does not have this effect, because Cargo
+then emits the check flags explicitly.)
+
+> **Rule:**
+>
+> 1.  **Optimization lives in Cargo profiles, never in a host-wide
+>     flag.** A `RUSTFLAGS` or `CARGO_ENCODED_RUSTFLAGS` exported by a
+>     shell, a session, or an OS module, and `[build] rustflags` in a
+>     user-level `~/.cargo/config.toml`, MUST NOT carry `-C opt-level`,
+>     `-C debug-assertions=off`, or `-C overflow-checks=off`. Release
+>     optimization goes in the project’s `[profile.release]` (§3.2,
+>     noted per the flag-notation rule). Host-wide flags that do not
+>     touch checks (`-C target-cpu`, a linker selection such as
+>     `-C link-arg=-fuse-ld=mold`) remain permitted.
+>
+> 2.  **Test builds run with both checks on.** A project’s own build
+>     files (`Makefile`, `flake.nix`, CI workflow, `.cargo/config.toml`)
+>     MUST NOT weaken them for any test, conformance, differential, or
+>     fuzz run.
+>
+> 3.  **Every Rust crate at Category C or above (§19.1) carries a canary
+>     test** that fails when the build it runs in has overflow checks
+>     off, so a weakened build reports itself instead of passing
+>     quietly. `cfg(overflow_checks)` is unstable, so the canary checks
+>     behaviour:
+>
+>         #[test]
+>         fn overflow_checks_are_on() {
+>             let wrapped = std::panic::catch_unwind(|| {
+>                 std::hint::black_box(u8::MAX) + std::hint::black_box(1u8)
+>             });
+>             assert!(
+>                 wrapped.is_err(),
+>                 "overflow checks are off in this build (Standard §3.2.2)"
+>             );
+>         }
+>
+> 4.  **Release-path coverage.** A Category A or B crate, and any crate
+>     that parses untrusted input or carries a fuzz target, additionally
+>     runs its suite once per CI run in the release profile with
+>     overflow checks forced on —
+>     `CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true cargo test --release`
+>     — so code paths that differ under optimization are exercised with
+>     the check present. Fuzz targets are built with debug assertions
+>     and overflow checks on (`cargo fuzz`’s default unless `-O` is
+>     passed; pass `-a` with `-O`).
+>
+> 5.  **Overflow checks are a test-time detector, not a defence.** They
+>     are absent from a default release build, so arithmetic on
+>     untrusted input — lengths, offsets, counts, indices, sizes read
+>     from a file or the network — MUST use explicit `checked_*`,
+>     `saturating_*`, or `wrapping_*` operations (or
+>     `std::num::Wrapping`) that state the intended behaviour, and MUST
+>     surface a checked failure as an error (§3.1), not a panic. A crate
+>     that ships with `overflow-checks = true` in `[profile.release]`
+>     records that as an applied flag (§3.2) and still follows this
+>     item.
+
+Verification of this subsection is by **inspection** of the profiles,
+build files, and CI workflow (§21.1), and by **test** through the
+canary.
 
 ## §3.3 — Priority 3: Security by Design
 
@@ -3298,7 +3383,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.14 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.15 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
@@ -3496,6 +3581,11 @@ generated and vendored sources.
 | **B — Significant** | Unit and integration tests with at least 80% line coverage; fuzzing of every input parser; a mutation-testing run (`cargo-mutants`) whose surviving mutants are triaged and either killed or justified; every anomaly closed by a regression test (§25.2). |
 | **C — Standard** | Unit tests over the public surface, integration coverage of the primary CLI paths, and a CI run that gates merge. |
 | **D — Incidental** | A smoke test proving the artifact loads, parses, or renders. |
+
+**Evidence is only as strong as the build that produced it.** A test or
+fuzz run counts toward this table only if it ran with the runtime checks
+§3.2.2 requires; a suite that passes in a build with overflow checks off
+has not tested the arithmetic it covers.
 
 **Coverage is not evidence of verification.** It shows which lines ran,
 not which requirements were discharged; the traceability matrix is what
@@ -3966,6 +4056,15 @@ Before finalising **any** Spacecraft Software artifact, mentally verify:
   where it degrades performance or compromises Stability; serial
   trade-off documented; compiler optimization flags applied/disabled
   with explicit notation; benchmarking before/after
+
+- [ ] **§3.2.2** No host-wide `RUSTFLAGS` / user `~/.cargo/config.toml`
+  carries `-C opt-level` or turns off debug assertions or overflow
+  checks; test, fuzz, and conformance builds keep both checks on;
+  overflow-check canary test present (Category C and above);
+  release-profile test run with
+  `CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true` in CI for Category A/B
+  and untrusted-input crates; untrusted arithmetic uses `checked_*` /
+  `saturating_*` / `wrapping_*` — N/A for projects with no Rust
 
 - [ ] **§3.3** Hardened security; PQC readiness addressed
 
