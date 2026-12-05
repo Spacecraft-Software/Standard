@@ -5,11 +5,11 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.15
+@settitle The Steelbore Standard 2.16
 @c %**end of header
 
-@set VERSION 2.15
-@set UPDATED 2026-12-03
+@set VERSION 2.16
+@set UPDATED 2026-12-05
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
 @copying
@@ -4275,6 +4275,9 @@ Projects
 @item
 Reel
  @tab @url{https://Reel.SpacecraftSoftware.org/}
+@item
+Rendezvous
+ @tab @url{https://Rendezvous.SpacecraftSoftware.org/}
 @item
 Specs
  @tab @url{https://Specs.SpacecraftSoftware.org/}
