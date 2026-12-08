@@ -2029,7 +2029,7 @@ the stage-1 palette renders. It never changes the palette.
 
 | Signal | Renders | Note |
 |----|----|----|
-| **1. Pinned variant** | As named | The user named a `-high-contrast` or `-mono` slug at stage-1 source 1, 2, or 3. An explicit pin outranks every inferred signal |
+| **1. Pinned variant** | As named | The stage-1 source that decided — 1, 2, or 3 — named a `-high-contrast` or `-mono` slug. A source that lost stage 1 supplies no pin. An explicit pin outranks every inferred signal |
 | **2. `NO_COLOR`** | `steelbore-mono` | Mono is the only variant that surrenders color outright, so it outranks high contrast: a user who asked for no color may not be handed a colored sheet |
 | **3. §18.1 accessible mode** | `<base>-high-contrast` | Resolved by §18.1, whose four-source precedence this section neither restates nor modifies |
 | **4. Platform high contrast** | `<base>-high-contrast` | The user has already expressed the preference system-wide, so it is read from the platform independently of the §18.1 toggle (§18.3) |

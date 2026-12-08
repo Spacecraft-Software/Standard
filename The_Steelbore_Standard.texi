@@ -3606,8 +3606,9 @@ Signal
 @item
 @strong{1. Pinned variant}
  @tab As named
- @tab The user named a @code{-high-contrast} or @code{-mono} slug at
-stage-1 source 1, 2, or 3. An explicit pin outranks every inferred signal
+ @tab The stage-1 source that decided --- 1, 2, or 3 --- named a
+@code{-high-contrast} or @code{-mono} slug. A source that lost stage 1
+supplies no pin. An explicit pin outranks every inferred signal
 @item
 @strong{2. @code{NO_COLOR}}
  @tab @code{steelbore-mono}
