@@ -5,11 +5,11 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.16
+@settitle The Steelbore Standard 2.17
 @c %**end of header
 
-@set VERSION 2.16
-@set UPDATED 2026-12-05
+@set VERSION 2.17
+@set UPDATED 2026-12-08
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
 @copying
@@ -3446,7 +3446,7 @@ by §11.4, its @code{-high-contrast} sibling by §11.1.1, and
 of them already written out in @code{steelbore.toml}.
 
 @strong{Registering is not defaulting.} The default remains the project's
-§11.4 palette (§11.6.3, source 5). Registering the family makes a
+§11.4 palette (§11.6.3, source 6). Registering the family makes a
 declaration @emph{answerable}; it does not change what renders when
 nothing is declared.
 
@@ -3514,7 +3514,7 @@ get to ignore §18: high contrast and @code{steelbore-mono} still apply.
 @item
 @strong{Solarized is not the pair it looks like.} Solarized Dark and
 Solarized Light (§11.5) are a natural pair upstream, and §11.5 bars both
-from adoption --- so neither may ever be the target of source 4. Where a
+from adoption --- so neither may ever be the target of source 5. Where a
 user has selected one at source 1 in an application that offers it, that
 selection stands; it is a user preference, not conformance.
 @item
@@ -3532,7 +3532,7 @@ brand.
 
 @strong{Stage 1 --- the base palette.} Precedence, highest first:
 
-@multitable {@strong{4. Platform color scheme}} {@code{SPACECRAFT_THEME=<slug>} --- the umbrella-wide environment variable, carrying a slug}
+@multitable {@strong{5. Platform color scheme}} {@code{SPACECRAFT_THEME=<slug>} --- the umbrella-wide environment variable, carrying a slug}
 @headitem
 Source
  @tab Form
@@ -3541,23 +3541,37 @@ Source
  @tab @code{--theme=<slug>}, or @code{[theme] name = "<slug>"} in the
 project's config file
 @item
-@strong{2. Environment}
+@strong{2. Per-user declaration}
+ @tab The @code{active} key of
+@code{$XDG_CONFIG_HOME/steelbore/theme.toml} (§11.6.4)
+@item
+@strong{3. Environment}
  @tab @code{SPACECRAFT_THEME=<slug>} --- the umbrella-wide environment
 variable, carrying a slug
 @item
-@strong{3. System declaration}
- @tab The @code{active} key of the highest-precedence §11.6.4
-declaration file
+@strong{4. System declaration}
+ @tab The @code{active} key of @file{/etc/steelbore/theme.toml}
+(§11.6.4)
 @item
-@strong{4. Platform color scheme}
+@strong{5. Platform color scheme}
  @tab The platform's light/dark preference, mapped through §11.6.2
 @item
-@strong{5. Project default}
+@strong{6. Project default}
  @tab The project's declared §11.4 palette --- @code{steelbore} where it
 declares none
 @end multitable
 
 @itemize
+@item
+@strong{The per-user file outranks the variable.} The per-user
+declaration is a choice the user made and wrote down; the variable is
+usually exported by the operating system from its own selection
+(§11.6.5), so it mostly repeats what the system declaration already says.
+Placing the variable above the per-user file would let a system-wide
+default override the user's own choice --- and would undo a
+theme-switching command that writes the per-user file (§11.6.5) in every
+session whose environment was exported before the switch. A one-off
+override belongs at source 1 (@code{--theme=<slug>}).
 @item
 @strong{An unusable slug is skipped, never fatal.} A slug that is not a
 conforming member of the family, or that the application has not
@@ -3568,13 +3582,13 @@ graceful degradation).
 @item
 @strong{Fidelity slugs resolve only at source 1.} A §11.5 slug is honored
 where a user selects it inside an application that offers it, and is
-ignored at sources 2, 3, and 4 --- §11.5 bars adoption, and a system
+ignored at sources 2 through 5 --- §11.5 bars adoption, and a
 declaration is adoption.
 @item
-@strong{Source 4 is graphical only.} A terminal exposes no portable
+@strong{Source 5 is graphical only.} A terminal exposes no portable
 color-scheme query, and probing for one is neither required nor relied
-upon. For CLI and TUI applications source 4 is simply absent --- which is
-precisely why source 3 exists.
+upon. For CLI and TUI applications source 5 is simply absent --- which is
+precisely why sources 2 and 4 exist.
 @item
 The resolved theme, the deciding stage-1 source, and the stage-2 overlay
 MUST be reported under @code{--verbose}, in the same spirit as §18.1: a
@@ -3593,7 +3607,7 @@ Signal
 @strong{1. Pinned variant}
  @tab As named
  @tab The user named a @code{-high-contrast} or @code{-mono} slug at
-stage-1 source 1 or 2. An explicit pin outranks every inferred signal
+stage-1 source 1, 2, or 3. An explicit pin outranks every inferred signal
 @item
 @strong{2. @code{NO_COLOR}}
  @tab @code{steelbore-mono}
@@ -3656,10 +3670,13 @@ Path
  @tab System declaration, written by the OS configuration
 @end multitable
 
-Keys are read from the highest-precedence file that supplies them: a
-per-user file setting only @code{active} does not erase the system file's
-@code{light} and @code{dark}. @strong{The absence of both files is no
-declaration}, and resolution moves to source 4. A file present with
+The two files enter stage 1 at different sources: the per-user
+file's @code{active} key at source 2, the system file's at source 4,
+with @code{SPACECRAFT_THEME} between them. Every other key is read from
+the highest-precedence file that supplies it: a per-user file setting
+only @code{active} does not erase the system file's @code{light} and
+@code{dark}. @strong{The absence of a file is no declaration} at that
+file's source, and resolution moves to the next one. A file present with
 @code{active = "steelbore"} @emph{is} a declaration --- of Modern,
 explicitly --- and the distinction matters, because a system may need to
 pin Modern rather than inherit whatever the default later becomes.
@@ -3694,7 +3711,7 @@ An OS MAY additionally install a resolved registry at
 application MUST NOT require it, and where it disagrees with the
 application's own @code{steelbore.toml}, the application's copy governs.
 @item
-@code{follow-color-scheme = false} disables source 4 for that scope, so a
+@code{follow-color-scheme = false} disables source 5 for that scope, so a
 declared theme survives whatever the desktop's appearance setting says.
 @item
 An unparseable file, or one carrying keys a reader does not know, is
@@ -3730,7 +3747,7 @@ one word that themes the machine is also the word applications read. The
 declaration is generated, never hand-maintained alongside the selection.
 @item
 Export @code{SPACECRAFT_THEME} into the session environment, so a process
-that never reads a file still resolves correctly at source 2. The export
+that never reads a file still resolves correctly at source 3. The export
 must reach graphical sessions and system services, not login shells
 alone.
 @item
@@ -3747,7 +3764,9 @@ fails the build rather than the boot.
 An OS that also offers a theme-switching command SHOULD write the
 per-user declaration (@code{$XDG_CONFIG_HOME/steelbore/theme.toml}) as
 well as its own build-time selection, so a switch takes effect for
-conforming applications without a rebuild.
+conforming applications without a rebuild. Because the per-user file is
+source 2 and the exported variable source 3, the switch also wins in
+sessions whose environment predates it.
 
 @iftex
 @bigskip@hrule@bigskip
@@ -6940,9 +6959,9 @@ literals in UI logic --- and ship the palette's
 @code{-high-contrast} sibling
 @item
 ☐ @strong{§11.6} Theme resolution implemented in two stages --- base
-palette (in-app selection, then @code{SPACECRAFT_THEME}, then the §11.6.4
-system declaration, then the platform color scheme, then the project's
-§11.4 default), then variant overlay (a pinned variant, then
+palette (in-app selection, then the §11.6.4 per-user declaration, then
+@code{SPACECRAFT_THEME}, then the §11.6.4 system declaration, then the
+platform color scheme, then the project's §11.4 default), then variant overlay (a pinned variant, then
 @code{NO_COLOR} ⇒ @code{steelbore-mono}, then §18.1 accessible mode, then
 platform high contrast); the registered set covers §11.6.1's twenty-one
 eleven-role themes; an unknown or unregistered slug falls through rather
