@@ -3484,7 +3484,7 @@ A project MAY declare a @strong{light/dark pair} in its @file{README.md}
 beside its §11.4 palette declaration. Where it declares none, the family
 defaults apply:
 
-@multitable {Platform preference} {Source 4 does not fire --- resolution falls through} {Source 4 does not fire --- resolution falls through}
+@multitable {Platform preference} {Source 5 does not fire --- resolution falls through} {Source 5 does not fire --- resolution falls through}
 @headitem
 Platform preference
  @tab Family default
@@ -3499,8 +3499,8 @@ Prefer light
  @tab The project's declared light counterpart
 @item
 No preference
- @tab Source 4 does not fire --- resolution falls through
- @tab Source 4 does not fire --- resolution falls through
+ @tab Source 5 does not fire --- resolution falls through
+ @tab Source 5 does not fire --- resolution falls through
 @end multitable
 
 @itemize

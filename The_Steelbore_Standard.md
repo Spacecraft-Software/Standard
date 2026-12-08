@@ -1956,7 +1956,7 @@ defaults apply:
 |----|----|----|
 | Prefer dark | `steelbore` | The project’s declared dark member |
 | Prefer light | `steelbore-navywhite` | The project’s declared light counterpart |
-| No preference | Source 4 does not fire — resolution falls through | Source 4 does not fire — resolution falls through |
+| No preference | Source 5 does not fire — resolution falls through | Source 5 does not fire — resolution falls through |
 
 - **A dark-only project declares it.** A project whose identity does not
   survive a light canvas MAY declare `light = none` and state the reason
