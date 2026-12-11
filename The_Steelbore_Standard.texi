@@ -5,10 +5,10 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.18
+@settitle The Steelbore Standard 2.19
 @c %**end of header
 
-@set VERSION 2.18
+@set VERSION 2.19
 @set UPDATED 2026-12-11
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
@@ -1985,6 +1985,12 @@ Theme slug
  @tab @code{Vampire Black}
  @tab Dark
  @tab Alternate (§11.3)
+@item
+@code{steelbore-umbra}
+ @tab Steelbore Umbra
+ @tab @code{Umbral Black}
+ @tab Dark
+ @tab Alternate (§11.3) --- CVD-native (v2.19)
 @end multitable
 
 @strong{Polarity} is the canvas's light/dark class, and it is normative
@@ -2374,6 +2380,14 @@ outside the sibling. The values live in @code{steelbore.toml} (§11.4) with
 their contrast tables; the TOML's @code{[meta] cvd-set} lists the siblings
 and @code{[resolution.cvd]} maps each base to its sibling.
 @item
+@strong{CVD-native palettes (v2.19).} A palette whose @emph{own} role tokens
+pass the method below needs no sibling. It is listed in the TOML's
+@code{[meta] cvd-native} with its @code{-high-contrast} sibling, gated exactly
+like @code{cvd-set}, and @code{[resolution.cvd]} maps it to itself, so a
+@code{cvd = true} declaration keeps it. It is otherwise an ordinary §11.3
+alternate: a project may declare it under §11.4, and it is registered under
+§11.6.1. Steelbore Umbra (§11.3.10) is the first.
+@item
 @strong{Roles beyond the eleven.} A CVD sibling also binds @code{info},
 the diff trio (@code{diff-add}, @code{diff-remove}, @code{diff-change}), and
 the sixteen ANSI terminal slots, because those are where color carries
@@ -2384,7 +2398,7 @@ ANSI slot and a tool that colors by role agree.
 
 @strong{Method.} The method is normative; the CI gate in the
 @code{steelbore-color-palette} repository enforces it on every theme in
-@code{cvd-set}.
+@code{cvd-set} and @code{cvd-native}.
 
 @multitable {@strong{Separability}} {CIEDE2000 (CIE/ISO 11664-6) ≥12 between every gated pair, under normal vision and every gated simulation}
 @headitem
@@ -2416,7 +2430,7 @@ and @code{error}; the three diff pairs; and ANSI slots (1,2), (2,3), (1,3),
 @strong{Contrast}
  @tab WCAG 2.2: every text role ≥4.5:1 on the canvas and both
 surfaces, and ≥7:1 on the canvas in a @code{-cvd-high-contrast}
-sibling; @code{focus} and @code{border} ≥3:1 (non-text); ANSI slots
+sibling or a CVD-native @code{-high-contrast} sibling; @code{focus} and @code{border} ≥3:1 (non-text); ANSI slots
 1--15 ≥4.5:1 on the canvas (slot 0 exempt, and on a light canvas the
 fill slots 7 and 15)
 @item
@@ -2567,7 +2581,7 @@ on Red Oxide is 1.13:1 and Radium Green on Liquid Coolant is 1.01:1.
 @node Alternate Palettes
 @section §11.3 — Alternate Palettes
 
-Nine alternate palettes are registered. Each declares its own canvas,
+Ten alternate palettes are registered. Each declares its own canvas,
 its own surfaces, and a full set of §11.1 role tokens verified against
 all three of its backgrounds. @strong{A project adopts exactly one
 palette} (§11.4); tokens are never mixed across palettes.
@@ -3247,6 +3261,85 @@ Canvas, surfaces, status tones, non-role fills and both high-contrast lifts are
 identical to §11.3.8. A project declares one or the other, never both (§11.4) ---
 they are two readings of one set, not a pair.
 
+@subsection §11.3.10 — Steelbore Umbra
+
+@strong{Added at v2.19 as the family's first CVD-native palette.} Its own role
+tokens pass the §11.1.1 color-vision-deficiency method, so it has no
+@code{-cvd} sibling: a @code{cvd = true} declaration resolves to Umbra itself
+(§11.6.3, stage 2). Retuned from the GLM Umbra proposal, which fell short of
+the separability bar twice --- @code{success} against @code{error} at ΔE00 10.5
+under protanopia, and @code{success} against @code{accent} at 10.8 under
+tritanopia. The retune keeps its eclipse-dark canvas, pale corona accent, and
+@code{structure}, and moves the two statuses apart in lightness as well as hue.
+
+Anchored on @strong{Umbral Black} and @strong{Corona Sky}.
+
+@multitable {@code{surface-alt}} {Penumbra Slate} {vs canvas}
+@headitem
+Role token
+ @tab Token
+ @tab vs canvas
+@item
+@code{background}
+ @tab Umbral Black
+ @tab (canvas)
+@item
+@code{surface}
+ @tab Penumbra Slate
+ @tab 1.17:1
+@item
+@code{surface-alt}
+ @tab Eclipse Black
+ @tab 1.02:1
+@item
+@code{foreground}
+ @tab Coronal White
+ @tab 18.39:1
+@item
+@code{accent}
+ @tab Corona Sky
+ @tab 14.09:1
+@item
+@code{structure}
+ @tab Penumbra Blue
+ @tab 6.23:1
+@item
+@code{success}
+ @tab Aurora Jade
+ @tab 8.52:1
+@item
+@code{error}
+ @tab Sunspot Red
+ @tab 6.84:1
+@item
+@code{warning}
+ @tab Solar Amber
+ @tab 13.08:1
+@item
+@code{focus}
+ @tab Aurora Jade
+ @tab 8.52:1
+@item
+@code{border}
+ @tab Penumbra Blue
+ @tab 6.23:1
+@end multitable
+
+Every foreground token clears 4.5:1 on all three backgrounds --- no
+restricted pairings --- and every gated pair clears CIEDE2000 12 under normal
+vision and every gated simulation (worst case 13.8, @code{success} against
+@code{info} under tritanopia). Like a CVD sibling, Umbra also binds
+@code{info} (following @code{structure}), the diff trio (following
+@code{success}, @code{error}, @code{warning}) and the sixteen ANSI slots, in
+which red, green, yellow, and blue alias @code{error}, @code{success},
+@code{warning}, and @code{accent}. Solar Amber is the family-shared
+@code{warning} tone.
+
+@code{steelbore-umbra-high-contrast} lifts @code{structure} and
+@code{border} to Penumbra Blue Lift (7.13:1) and @code{error} to Sunspot Red
+Lift (7.26:1); all other tokens carry over verbatim. The sibling is itself
+CVD-native and gated by the same method (worst case 13.0).
+
 @node Palette Selection
 @section §11.4 — Palette Selection
 
@@ -3370,6 +3463,9 @@ Slug (machine identifier)
 @item
 @code{steelbore-greenalt}
  @tab @code{greenalt-color-palette}
+@item
+@code{steelbore-umbra}
+ @tab @code{umbra-color-palette}
 @item
 @code{solarized-dark}
  @tab @code{solarizeddark-color-palette}
@@ -3586,24 +3682,24 @@ A project @strong{authors} against one palette and @strong{registers}
 several. These are different obligations, and §11.4's one-palette rule
 governs only the first.
 
-The @strong{registered set} is the twenty-one themes that bind the §11.1
+The @strong{registered set} is the twenty-three themes that bind the §11.1
 eleven-role contract:
 
-@multitable {@strong{MUST NOT register}} {The ten conforming palettes --- @code{steelbore}, @code{steelbore-blue}} {The smallest set that answers every §11.6.3 outcome without falling back}
+@multitable {@strong{MUST NOT register}} {The eleven conforming palettes --- @code{steelbore}, @code{steelbore-blue}} {The smallest set that answers every §11.6.3 outcome without falling back}
 @headitem
 Obligation
  @tab Themes
  @tab Why
 @item
 @strong{MUST register}
- @tab The ten conforming palettes --- @code{steelbore},
+ @tab The eleven conforming palettes --- @code{steelbore},
 @code{steelbore-blue}, @code{steelbore-magnetar},
 @code{steelbore-biolume}, @code{steelbore-navywhite},
 @code{tokyonight}, @code{steelbore-hanzosteel},
 @code{steelbore-blackpinkpanther}, @code{steelbore-green},
-@code{steelbore-greenalt} --- each with its
+@code{steelbore-greenalt}, @code{steelbore-umbra} --- each with its
 @code{-high-contrast} sibling, plus
-@code{steelbore-mono}. Twenty-one themes
+@code{steelbore-mono}. Twenty-three themes
  @tab Every one binds the same eleven role tokens, so a theme layer that
 reads @code{steelbore.toml} registers them in a loop. A declaration can
 then always be answered
@@ -3630,9 +3726,9 @@ user-selectable extra
  @tab §11.5 bars adoption, and this section is not a route around it
 @end multitable
 
-Three of the twenty-one were already required --- the project's own palette
+Three of the twenty-three were already required --- the project's own palette
 by §11.4, its @code{-high-contrast} sibling by §11.1.1, and
-@code{steelbore-mono} by §11.1.1 --- so this section adds eighteen themes, all
+@code{steelbore-mono} by §11.1.1 --- so this section adds twenty themes, all
 of them already written out in @code{steelbore.toml}.
 
 @strong{Registering is not defaulting.} The default remains the project's
@@ -3815,8 +3911,10 @@ colored sheet
 or 5 is also present
  @tab @code{cvd = true} in the §11.6.4 declaration (v2.18). CVD wins for
 color: a user who declared it is never handed the non-CVD high-contrast
-sheet. Where @code{<base>} has no registered CVD sibling the signal falls
-through and signals 4 to 6 decide
+sheet. A CVD-native @code{<base>} (v2.19) is its own CVD reading: it
+resolves to @code{<base>}, or @code{<base>-high-contrast} when signal 4 or 5
+is also present. Where @code{<base>} has no registered CVD sibling and is not
+CVD-native the signal falls through and signals 4 to 6 decide
 @item
 @strong{4. §18.1 accessible mode}
  @tab @code{<base>-high-contrast}
@@ -5589,7 +5687,8 @@ inline links carry an underline or sigil rather than relying on the
 @item
 @strong{Activation.} A user selects the §11.1.1 CVD sibling with
 @code{cvd = true} in the per-user theme declaration (§11.6.4) or by pinning
-a @code{-cvd} slug. There is no new environment variable and no per-role
+a @code{-cvd} slug, or by adopting a CVD-native palette (§11.3.10) outright.
+There is no new environment variable and no per-role
 variable. Declaring CVD never enables accessible mode, and
 @code{--accessible} / @code{SPACECRAFT_A11Y} never select a CVD sibling.
 @item
@@ -7247,7 +7346,7 @@ palette (in-app selection, then the §11.6.4 per-user declaration, then
 @code{SPACECRAFT_THEME}, then the §11.6.4 system declaration, then the
 platform color scheme, then the project's §11.4 default), then variant overlay (a pinned variant, then
 @code{NO_COLOR} ⇒ @code{steelbore-mono}, then §18.1 accessible mode, then
-platform high contrast); the registered set covers §11.6.1's twenty-one
+platform high contrast); the registered set covers §11.6.1's twenty-three
 eleven-role themes; an unknown or unregistered slug falls through rather
 than failing; palette switches are atomic and whole-surface and carry the
 new canvas; resolved theme and deciding source reported under
