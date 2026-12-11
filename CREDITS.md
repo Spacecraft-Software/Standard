@@ -11,8 +11,9 @@ SPDX metadata every file in this repository carries under §4.3 — §15.2 tells
 consumers who maintains Spacecraft Software, and this file tells them whose
 work it stands on.
 
-Nothing here is a dependency in the §24 sense; both entries are specifications
-whose *principles* were imported while the standard was written.
+Nothing here is a dependency in the §24 sense; every entry is a specification
+or published method whose *principles* were imported while the standard was
+written.
 
 ## ISO/IEC/IEEE 29148:2018
 
@@ -57,3 +58,33 @@ verification organization, this standard obtains independence from a different
 imported, the organizational structure is not.
 
 Copyright ECSS / ESA. <https://ecss.nl/>
+
+## Machado, Oliveira & Fernandes (2009)
+
+Gustavo M. Machado, Manuel M. Oliveira, and Leandro A. F. Fernandes, "A
+Physiologically-based Model for Simulation of Color Vision Deficiency",
+*IEEE Transactions on Visualization and Computer Graphics* 15(6), 2009,
+pp. 1291–1298. doi:10.1109/TVCG.2009.113.
+
+Informs **§11.1.1 — Color-vision-deficiency siblings** and **§18.6**, added
+in v2.18. Taken as method: the simulation of protan, deutan, and tritan
+deficiency at a given severity as a 3×3 transform applied in linear RGB,
+which the §11.1.1 gate uses at severities 1.0 and 0.6. The numeric matrices
+are applied by the palette tooling as published by the authors; no text is
+reproduced here.
+
+## CIEDE2000 — CIE/ISO 11664-6, and Sharma, Wu & Dalal (2005)
+
+*ISO/CIE 11664-6: Colorimetry — Part 6: CIEDE2000 colour-difference
+formula.* Implemented following Gaurav Sharma, Wenchen Wu, and Edul N. Dalal,
+"The CIEDE2000 color-difference formula: Implementation notes,
+supplementary test data, and mathematical observations", *Color Research &
+Application* 30(1), 2005, pp. 21–30.
+
+Informs **§11.1.1**, added in v2.18: the color-difference metric behind its
+separability rule. The threshold of 12 is this standard's own design choice
+and is not taken from either source. **No text is reproduced.** ISO/CIE
+11664-6 is copyrighted and sold under restrictive terms; the formula is
+applied, and §11.1.1 describes it in this standard's own words.
+
+Copyright CIE / ISO.

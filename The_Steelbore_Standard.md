@@ -29,7 +29,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.17**, updated 2026-12-08 (§14: UTC, ISO
+This document is **version 2.18**, updated 2026-12-11 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -1274,13 +1274,17 @@ The variant *pattern* generalizes to the whole family: a project that
 has declared an alternate palette under §11.4 ships
 `<palette-slug>-high-contrast` as its accessible-mode target, with that
 palette’s lifts as given in §11.2 and §11.3. `steelbore-mono` is
-palette-independent and serves every palette.
+palette-independent and serves every palette. From v2.18 a palette may
+also have `<palette-slug>-cvd` and `<palette-slug>-cvd-high-contrast`
+siblings for color-vision deficiency (below).
 
 | Variant | Selected by | Behavior |
 |----|----|----|
 | `steelbore` | **Default** — always, unless overridden | Canonical §11 palette, unchanged |
 | `steelbore-high-contrast` | §18.1 accessible mode, or explicit selection | Every foreground role token lifted to ≥7:1 (WCAG AAA) on Void Navy |
 | `steelbore-mono` | Explicit selection, or `NO_COLOR` | 4-bit ANSI only — defers entirely to the user’s terminal palette |
+| `steelbore-cvd` | `cvd = true` (§11.6.4), or explicit selection | Tokens that collapse under simulated CVD replaced; same canvas (v2.18) |
+| `steelbore-cvd-high-contrast` | `cvd = true` plus §18.1 accessible mode or platform high contrast | The CVD sibling with every text role ≥7:1 on Void Navy (v2.18) |
 
 `steelbore-high-contrast` lifts **only the four tokens that need it**;
 tokens already at or above 7:1 carry over untouched, keeping the variant
@@ -1307,6 +1311,94 @@ remains the background in every variant** — high contrast is achieved by
 lifting foregrounds, never by abandoning the canvas. The lifted hexes
 are accessibility-derived lifts of existing role tokens, not new brand
 colors, and may not be used outside the variant.
+
+**Color-vision-deficiency siblings (v2.18)**
+
+A **color-vision-deficiency (CVD) sibling** is a third kind of additive
+sibling, alongside the high-contrast and mono variants. It exists
+because the §18.2.1 text tags keep every palette *compliant* for a
+color-blind reader, but do not keep its color channel *informative*:
+measured under simulation, every palette in the family has at least one
+pair of role tokens that a protanope, deuteranope, or tritanope cannot
+tell apart, and Modern’s `error` (Mars Red) falls below the 4.5:1 text
+floor once a protanope sees it. CVD is a property of the person, not of
+the project, so it is a sibling the user selects — never a new default,
+never a new brand, and never a palette a project declares under §11.4.
+
+- **Naming.** `<base>-cvd` is the CVD sibling of palette `<base>`;
+  `<base>-cvd-high-contrast` is its high-contrast reading, rendered when
+  the user has asked for both (§11.6.3, stage 2). A sibling keeps its
+  base’s canvas and both surface tokens verbatim and changes only the
+  tokens that collapse under simulation.
+
+- **Coverage at v2.18.** Two palettes have CVD siblings — `steelbore`
+  (Modern) and `steelbore-navywhite`, the family’s dark default and
+  light default — so a CVD user keeps the property across a §11.6.2
+  light/dark switch. A palette with no CVD sibling is answered by its
+  base theme plus the §18.2.1 tags (§11.6.3 falls through). Further
+  siblings are added one palette at a time, each measured against this
+  method.
+
+- **Not a brand color.** Every hex a CVD sibling introduces is
+  accessibility-derived, exactly like a high-contrast lift, and may not
+  be used outside the sibling. The values live in `steelbore.toml`
+  (§11.4) with their contrast tables; the TOML’s `[meta] cvd-set` lists
+  the siblings and `[resolution.cvd]` maps each base to its sibling.
+
+- **Roles beyond the eleven.** A CVD sibling also binds `info`, the diff
+  trio (`diff-add`, `diff-remove`, `diff-change`), and the sixteen ANSI
+  terminal slots, because those are where color carries meaning in a
+  terminal. In a CVD sibling ANSI red, green, and blue alias `error`,
+  `success`, and `accent`, so a tool that colors by ANSI slot and a tool
+  that colors by role agree.
+
+**Method.** The method is normative; the CI gate in the
+`steelbore-color-palette` repository enforces it on every theme in
+`cvd-set`.
+
+| Concern | Rule |
+|----|----|
+| **Simulation** | Machado, Oliveira & Fernandes (2009), applied in **linear** sRGB: decode, apply the matrix, clamp, re-encode to eight bits. Protanopia, deuteranopia, and tritanopia at severity 1.0, and protanomaly, deuteranomaly, and tritanomaly at severity 0.6, plus normal vision. Achromatopsia is **reported, never gated**: with no hue at all, only the §18.2.1 tags can carry a four-way status |
+| **Separability** | CIEDE2000 (CIE/ISO 11664-6) ≥12 between every gated pair, under normal vision and every gated simulation. The bar of 12 is the **maintainer’s chosen design threshold** for small status marks. It is not a WCAG number: WCAG defines no color-difference criterion, and presenting one as WCAG would misstate the source |
+| **Gated pairs** | Every pair of `success`, `warning`, `error`, `info`; `accent` against `error`, `warning`, and `success`; `structure` against `success`, `warning`, and `error`; the three diff pairs; and ANSI slots (1,2), (2,3), (1,3), (1,5), (4,6) and their bright equivalents |
+| **Contrast** | WCAG 2.2: every text role ≥4.5:1 on the canvas and both surfaces, and ≥7:1 on the canvas in a `-cvd-high-contrast` sibling; `focus` and `border` ≥3:1 (non-text); ANSI slots 1–15 ≥4.5:1 on the canvas (slot 0 exempt, and on a light canvas the fill slots 7 and 15) |
+| **Perceived contrast** | The WCAG ratio re-derived from the *simulated* pair, under every gated simulation: ≥4.5:1 on the canvas, ≥3:1 on both surfaces. A protanope sees the simulated red, not the authored one |
+
+**The four siblings.** Token names only; the values are in
+`steelbore.toml`. Ratios are against each sibling’s canvas (Void Navy,
+or Pearl Silver for NavyWhite); every role clears the method above on
+all three backgrounds.
+
+| Role | `steelbore-cvd` | `-cvd-high-contrast` | `steelbore-navywhite-cvd` | `-cvd-high-contrast` |
+|----|----|----|----|----|
+| `foreground` | Platinum Mist 15.09:1 | Platinum Mist 15.09:1 | Lunar Navy 14.09:1 | Lunar Navy 14.09:1 |
+| `accent` | **Spectra Sky** 8.56:1 | **Spectra Sky** 8.56:1 | **Lunar Indigo** 10.41:1 | **Lunar Indigo Lift** 7.47:1 |
+| `structure` | Pulse Violet Lift 9.19:1 | **Periwinkle Vector** 7.10:1 | Lunar Navy Soft 12.36:1 | **Abyssal Violet** 14.83:1 |
+| `success` | **Aurora Teal** 15.46:1 | **Aurora Teal** 15.46:1 | **Lagoon Deep** 5.90:1 | **Lagoon Lift** 10.61:1 |
+| `error` | **Signal Coral** 7.73:1 | **Signal Coral Lift** 7.92:1 | **Garnet Deep** 5.42:1 | **Garnet Lift** 7.02:1 |
+| `warning` | **Solar Amber** 13.26:1 | **Corona Yellow** 15.93:1 | **Umber Deep** 8.61:1 | **Umber Lift** 8.41:1 |
+| `focus` | Acid Lime 16.75:1 | Acid Lime 16.75:1 | Lunar Indigo 10.41:1 | Lunar Indigo Lift 7.47:1 |
+| `border`, `info` | follow `structure` | follow `structure` | `border` follows `structure`; `info` follows `accent` | as base |
+
+- **Why the dark accent leaves Plasma Orange.** Plasma Orange drops to
+  3.34:1 on Quantum Blue under simulated protanopia, and orange against
+  any red `error` stays below the separability bar under deuteranopia
+  and tritanopia. `steelbore-cvd` therefore moves `accent` to a sky blue
+  (Spectra Sky), the axis red–green deficiency preserves, and moves
+  `warning` off Plasma Magenta, which collapses into Pulse Violet under
+  protanopia.
+
+- **Why the light accent leaves Cerulean Deep.** On a light canvas every
+  AA text token sits at low lightness, so hue carries less of the load.
+  Cerulean Deep collides with any CVD-safe `success` under tritanopia;
+  `steelbore-navywhite-cvd` uses Lunar Indigo and builds the statuses as
+  a lightness ladder.
+
+- **What the siblings do not fix.** Under achromatopsia the worst pairs
+  fall to a ΔE00 of about 1. Simulation is a model, not a person: no
+  palette is distinguishable for every viewer on every display, which is
+  why §18.2.1’s tags remain mandatory in every theme, CVD siblings
+  included.
 
 ## §11.2 — Steelbore Classic Color Palette
 
@@ -1908,6 +2000,7 @@ eleven-role contract:
 | Obligation | Themes | Why |
 |----|----|----|
 | **MUST register** | The ten conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt` — each with its `-high-contrast` sibling, plus `steelbore-mono`. Twenty-one themes | Every one binds the same eleven role tokens, so a theme layer that reads `steelbore.toml` registers them in a loop. A declaration can then always be answered |
+| **SHOULD register** | The color-vision-deficiency siblings listed in `[meta] cvd-set` (§11.1.1) — at v2.18 `steelbore-cvd`, `steelbore-cvd-high-contrast`, `steelbore-navywhite-cvd`, and `steelbore-navywhite-cvd-high-contrast` | They make a `cvd = true` declaration answerable. An application that registers none still resolves: the CVD signal falls through (§11.6.3, stage 2) and the §18.2.1 tags carry status |
 | **MAY register** | `steelbore-classic` and `steelbore-classic-high-contrast` | Classic keeps the legacy six-role contract (§11.2) and defines no surface class, so it is registrable only by an application that implements that contract as well |
 | **MUST NOT register** | A §11.5 fidelity palette, other than as an explicitly user-selectable extra | §11.5 bars adoption, and this section is not a route around it |
 
@@ -2025,15 +2118,19 @@ an accessibility signal can never silently change the brand.
   §18.1: a user can always tell why the interface looks the way it does.
 
 **Stage 2 — the variant overlay.** The overlay chooses which sibling of
-the stage-1 palette renders. It never changes the palette.
+the stage-1 palette renders. It never changes the palette. Two axes feed
+it: **color vision** (the CVD declaration, §11.1.1) and **contrast**
+(accessible mode or platform high contrast). They are independent and
+are never merged into one switch.
 
 | Signal | Renders | Note |
 |----|----|----|
-| **1. Pinned variant** | As named | The stage-1 source that decided — 1, 2, or 3 — named a `-high-contrast` or `-mono` slug. A source that lost stage 1 supplies no pin. An explicit pin outranks every inferred signal |
+| **1. Pinned variant** | As named | The stage-1 source that decided — 1, 2, or 3 — named a `-high-contrast`, `-cvd`, `-cvd-high-contrast`, or `-mono` slug. A source that lost stage 1 supplies no pin. An explicit pin outranks every inferred signal |
 | **2. `NO_COLOR`** | `steelbore-mono` | Mono is the only variant that surrenders color outright, so it outranks high contrast: a user who asked for no color may not be handed a colored sheet |
-| **3. §18.1 accessible mode** | `<base>-high-contrast` | Resolved by §18.1, whose four-source precedence this section neither restates nor modifies |
-| **4. Platform high contrast** | `<base>-high-contrast` | The user has already expressed the preference system-wide, so it is read from the platform independently of the §18.1 toggle (§18.3) |
-| **5. None of the above** | The stage-1 palette itself | The §11.1.1 default, unchanged |
+| **3. CVD declared** | `<base>-cvd`, or `<base>-cvd-high-contrast` when signal 4 or 5 is also present | `cvd = true` in the §11.6.4 declaration (v2.18). CVD wins for color: a user who declared it is never handed the non-CVD high-contrast sheet. Where `<base>` has no registered CVD sibling the signal falls through and signals 4 to 6 decide |
+| **4. §18.1 accessible mode** | `<base>-high-contrast` | Resolved by §18.1, whose four-source precedence this section neither restates nor modifies |
+| **5. Platform high contrast** | `<base>-high-contrast` | The user has already expressed the preference system-wide, so it is read from the platform independently of the §18.1 toggle (§18.3) |
+| **6. None of the above** | The stage-1 palette itself | The §11.1.1 default, unchanged |
 
 - `NO_COLOR` is **a color instruction, not an accessibility
   instruction**. It selects `steelbore-mono` whether or not it also
@@ -2045,7 +2142,19 @@ the stage-1 palette renders. It never changes the palette.
   stage-1 palette does not render. It is still resolved, and still
   reported under `--verbose`.
 
-- A declaration file’s `high-contrast` key enters at signal 4. It
+- `NO_COLOR` outranks CVD for the same reason it outranks high contrast:
+  it surrenders color outright, and a CVD sibling is still color.
+
+- CVD selects color only. Accessible mode’s behavioral half — linear
+  output, announcements, motion suppression (§18.2, §18.3) — still
+  follows §18.1 whether or not CVD is declared, and declaring CVD never
+  enables accessible mode.
+
+- A CVD request that fell through, and the reason (no sibling, or not
+  registered), is reported under `--verbose` with the rest of the
+  overlay.
+
+- A declaration file’s `high-contrast` key enters at signal 5. It
   selects a **theme sibling only** and MUST NOT be read as enabling
   accessible mode: §18.1 is the only switch for that, and §18’s
   behavioral requirements are not a color setting.
@@ -2085,6 +2194,7 @@ consumer should need a second parser:
     light               = "steelbore-navywhite"  # optional: the light member
     follow-color-scheme = true                   # optional, default true
     high-contrast       = false                  # optional, default false
+    cvd                 = false                  # optional, default false (v2.18)
 
     [meta]
     standard = "11.6"                            # the clause this file targets
@@ -2104,6 +2214,12 @@ consumer should need a second parser:
 - `follow-color-scheme = false` disables source 5 for that scope, so a
   declared theme survives whatever the desktop’s appearance setting
   says.
+
+- `cvd = true` enters stage 2 at signal 3 (§11.6.3). It is a property of
+  the person, so it normally lives in the per-user file; like every key
+  but `active`, it is read from the highest-precedence file that
+  supplies it. It is never inferred — not from an operating-system color
+  filter, and not from accessible mode (§18.6).
 
 - An unparseable file, or one carrying keys a reader does not know, is
   **ignored with a warning** and the next source decides. Never fatal.
@@ -3190,6 +3306,11 @@ Before a release:
 - **Contrast:** measure the actual pairings used, not just
   foreground-on-background, and record the ratios (§11).
 
+- **Color-vision deficiency:** confirm every state survives a grayscale
+  rendering (no unlabelled state disappears when hue is stripped), and
+  that any CVD sibling the application ships passes the §11.1.1 method
+  (§18.6).
+
 - **Keyboard:** complete every primary task without a pointing device.
 
 **Remediation for existing projects.** §18 applies to every project, and
@@ -3288,6 +3409,59 @@ If a game *chooses* to ship an accessibility toggle, it should use the
 theme-variant names rather than inventing its own. This constrains only
 the *naming* of features the game already decided to build — it requires
 no feature to exist, and adds nothing to the exemption above.
+
+## §18.6 — Color-Vision Deficiency
+
+Color-vision deficiency (CVD) is common: roughly one man in twelve of
+European ancestry has an inherited red–green deficiency, most of them
+anomalous trichromats rather than dichromats; tritan defects are rare
+congenitally but increase with age and some eye disease; complete
+achromatopsia is very rare. It is a **color** axis, separate from the
+low-vision axis §18.1 serves, and the two compose rather than merge.
+
+- **The tags stay.** §18.2.1 is unchanged: no theme, CVD siblings
+  included, may signal status by color alone. A CVD sibling makes color
+  *also* work; it does not license color-only signalling.
+
+- **Non-color cues beyond status tags.** Diffs keep their leading `+` /
+  `-` sigils and never rely on line fills alone; chart and sparkline
+  series carry distinct markers, line styles, or direct labels; inline
+  links carry an underline or sigil rather than relying on the
+  `structure` hue alone.
+
+- **Activation.** A user selects the §11.1.1 CVD sibling with
+  `cvd = true` in the per-user theme declaration (§11.6.4) or by pinning
+  a `-cvd` slug. There is no new environment variable and no per-role
+  variable. Declaring CVD never enables accessible mode, and
+  `--accessible` / `SPACECRAFT_A11Y` never select a CVD sibling.
+
+- **Composition.** With CVD declared and accessible mode on, the
+  application renders `<base>-cvd-high-contrast` for color and applies
+  every §18.2 and §18.3 behavior; CVD wins for color, accessible mode
+  still drives behavior. `NO_COLOR` outranks both (§11.6.3).
+
+- **Never stack on an operating-system color filter.** Platform color
+  filters (for example the Windows color filters, or a compositor’s
+  colorblind correction) already transform the whole framebuffer. A CVD
+  sibling rendered under one is corrected twice. An application MUST NOT
+  infer `cvd = true` from such a filter, and its documentation SHOULD
+  tell users to choose one mechanism or the other.
+
+- **Achromatopsia** is not served by any hue. Its path is the §18.2.1
+  tags and `steelbore-mono`; the CVD siblings report it but are not
+  gated on it.
+
+- **Verification.** The CVD siblings are measured by the §11.1.1 method
+  and gated in CI. That is evidence, not proof: simulation models a
+  typical dichromat, not a person. Before relying on a sibling for a new
+  surface (charts, maps, dense status views), test with people who have
+  CVD where possible, and cross-check tritan results with a second model
+  — Brettel, Viénot & Mollon (1997) — because the Machado tritan
+  approximation is the weakest of the three.
+
+- **Games** (§18.5) owe none of this. A game that chooses to offer a
+  colorblind mode uses the `-cvd` sibling names (§18.5.3) rather than
+  inventing private ones.
 
 ————————————————————————
 
@@ -3400,7 +3574,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.17 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.18 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
