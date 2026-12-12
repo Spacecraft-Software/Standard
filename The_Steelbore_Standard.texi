@@ -5,11 +5,11 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.19
+@settitle The Steelbore Standard 2.20
 @c %**end of header
 
-@set VERSION 2.19
-@set UPDATED 2026-12-11
+@set VERSION 2.20
+@set UPDATED 2026-12-12
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
 @copying
@@ -1986,7 +1986,7 @@ Theme slug
  @tab Dark
  @tab Alternate (§11.3)
 @item
-@code{steelbore-umbra}
+@code{steelbore-umbra-cvd}
  @tab Steelbore Umbra
  @tab @code{Umbral Black}
  @tab Dark
@@ -2367,12 +2367,21 @@ rendered when the user has asked for both (§11.6.3, stage 2). A sibling keeps
 its base's canvas and both surface tokens verbatim and changes only the
 tokens that collapse under simulation.
 @item
-@strong{Coverage at v2.18.} Two palettes have CVD siblings ---
+@strong{Coverage (v2.18, extended v2.20).} v2.18 gave CVD siblings to
 @code{steelbore} (Modern) and @code{steelbore-navywhite}, the family's dark
-default and light default --- so a CVD user keeps the property across a
-§11.6.2 light/dark switch. A palette with no CVD sibling is answered by its
-base theme plus the §18.2.1 tags (§11.6.3 falls through). Further siblings
-are added one palette at a time, each measured against this method.
+default and light default, so a CVD user keeps the property across a §11.6.2
+light/dark switch. v2.20 extends them to the other eight conforming
+palettes: @code{steelbore-blue}, @code{steelbore-magnetar},
+@code{steelbore-biolume}, @code{tokyonight}, @code{steelbore-hanzosteel},
+@code{steelbore-blackpinkpanther}, @code{steelbore-green}, and
+@code{steelbore-greenalt} --- twenty sibling themes in all. Four kinds of
+theme have none, each for a stated reason: @code{steelbore-mono} is
+achromatic, so hue carries nothing a CVD sibling could repair;
+@code{steelbore-classic} keeps its legacy six-role contract (§11.2) and binds
+no surface class to gate; the §11.5 fidelity palettes are recorded verbatim
+and are never adopted; and a CVD-native palette (below) is its own CVD
+reading. A palette with no CVD sibling is answered by its base theme plus the
+§18.2.1 tags (§11.6.3 falls through).
 @item
 @strong{Not a brand color.} Every hex a CVD sibling introduces is
 accessibility-derived, exactly like a high-contrast lift, and may not be used
@@ -2440,7 +2449,7 @@ gated simulation: ≥4.5:1 on the canvas, ≥3:1 on both surfaces.
 A protanope sees the simulated red, not the authored one
 @end multitable
 
-@strong{The four siblings.} Token names only; the values are in
+@strong{The v2.18 siblings.} Token names only; the values are in
 @code{steelbore.toml}. Ratios are against each sibling's canvas
 (Void Navy, or Pearl Silver for NavyWhite); every role clears the method
 above on all three backgrounds.
@@ -2522,6 +2531,81 @@ a lightness ladder.
 fall to a ΔE00 of about 1. Simulation is a model, not a person: no palette is
 distinguishable for every viewer on every display, which is why §18.2.1's
 tags remain mandatory in every theme, CVD siblings included.
+@end itemize
+
+@strong{The v2.20 siblings.} Token names only; the values, and the measured
+contrast tables, are in @code{steelbore.toml}, where every new hex is a named
+swatch in its base palette's table. Each sibling keeps its base's canvas, both
+surfaces, and every role token the method allows; the table lists only the
+roles that move, against the base theme. The last column is the worst gated
+CIEDE2000 under any simulation, @code{-cvd} / @code{-cvd-high-contrast}.
+
+@multitable {@code{steelbore-blackpinkpanther}} {accent Spotlight Pink, structure Flamingo Flash, success Mint Glow} {accent Spotlight Lift, structure Flamingo Flash Lift, error} {12.2 / 13.0}
+@headitem
+Base
+ @tab @code{-cvd} changes
+ @tab @code{-cvd-high-contrast} changes
+ @tab Worst ΔE00
+@item
+@code{steelbore-blue}
+ @tab accent Ion Blue, success Nebula Teal
+ @tab accent Azure Bright, structure Azure Hue, success Aurora Moss, error Ember Rose, warning Solar Amber Lift
+ @tab 12.8 / 13.0
+@item
+@code{steelbore-magnetar}
+ @tab success Mint Pulse
+ @tab accent Magenta Lift, success Mint Pulse Lift, error Ember Glow
+ @tab 13.1 / 12.4
+@item
+@code{steelbore-biolume}
+ @tab error Ember Coral, warning Solar Sand
+ @tab success Biolume Teal Lift, error Ember Coral Lift, warning Solar Sand Lift
+ @tab 12.2 / 13.0
+@item
+@code{tokyonight}
+ @tab success Bamboo Green, error Sakura Rose, warning Lantern Bronze
+ @tab accent Tokyo Blue Lift, success Bamboo Lift, error Sakura Lift, warning Lantern Bronze Lift
+ @tab 13.0 / 12.2
+@item
+@code{steelbore-hanzosteel}
+ @tab accent Pale Gold, structure Citron Steel, success Jade Signal, error Crimson Glint, warning Tsuba Bronze
+ @tab accent Pale Gold Lift, structure Antique Gold, success Jade Edge, error Crimson Glint Lift, warning Forged Gold
+ @tab 13.0 / 13.0
+@item
+@code{steelbore-blackpinkpanther}
+ @tab accent Spotlight Pink, structure Flamingo Flash, success Mint Glow, error Peach Ember
+ @tab accent Spotlight Lift, structure Flamingo Flash Lift, error Runway Coral, warning Marquee Amber, focus Hot Pink Lift
+ @tab 13.1 / 13.0
+@item
+@code{steelbore-green}
+ @tab structure Lucky Jade, success Chartreuse Code, error Signal Rose
+ @tab structure Lucky Mint, success Cascade Lift, error Signal Mauve, warning Solar Amber Bright
+ @tab 13.0 / 13.0
+@item
+@code{steelbore-greenalt}
+ @tab accent Erin Prime, structure Moss Code, error Rain Rose, warning Rain Sand
+ @tab accent Erin Prime Lift, structure Rain Sage, success Cascade Code, error Rain Rose Lift, warning Rain Sand Lift
+ @tab 13.0 / 13.0
+@end multitable
+
+@itemize
+@item
+@strong{Why Hanzo Steel's accent turns pale.} Hanzo Steel's accent,
+structure, and warning are all golds, and under protanopia and deuteranopia
+golds of similar lightness are one color. The siblings separate them by lightness and hue
+together: the @code{-cvd} accent lifts to Pale Gold, structure moves toward
+citron, and warning drops to a bronze. This is the largest identity change in
+the set, and it is the price of telling those three roles apart.
+@item
+@strong{Blue loses its restriction.} Steelbore Blue's Electric Blue accent is
+restricted to large text and non-text UI (§11.3.1). Its @code{-cvd} accent,
+Ion Blue, clears 4.5:1 on all three backgrounds, so the sibling has no
+restricted pairing.
+@item
+@strong{Green and Green Alt move structure off the green axis.} Their base
+@code{structure} and @code{success} are both greens that merge under
+tritanopia; the siblings move one of them away from the axis the other
+holds.
 @end itemize
 
 @node Steelbore Classic
@@ -3266,7 +3350,11 @@ they are two readings of one set, not a pair.
 @strong{Added at v2.19 as the family's first CVD-native palette.} Its own role
 tokens pass the §11.1.1 color-vision-deficiency method, so it has no
 @code{-cvd} sibling: a @code{cvd = true} declaration resolves to Umbra itself
-(§11.6.3, stage 2). Retuned from the GLM Umbra proposal, which fell short of
+(§11.6.3, stage 2). @strong{Its slugs carry the @code{-cvd} marker from
+v2.20:} @code{steelbore-umbra-cvd} and @code{steelbore-umbra-cvd-high-contrast},
+renamed from v2.19's @code{steelbore-umbra} and
+@code{steelbore-umbra-high-contrast}, so the name says what the palette is. The
+rename is a breaking slug change: a pin to the old slug no longer resolves. Retuned from the GLM Umbra proposal, which fell short of
 the separability bar twice --- @code{success} against @code{error} at ΔE00 10.5
 under protanopia, and @code{success} against @code{accent} at 10.8 under
 tritanopia. The retune keeps its eclipse-dark canvas, pale corona accent, and
@@ -3335,7 +3423,7 @@ which red, green, yellow, and blue alias @code{error}, @code{success},
 @code{warning}, and @code{accent}. Solar Amber is the family-shared
 @code{warning} tone.
 
-@code{steelbore-umbra-high-contrast} lifts @code{structure} and
+@code{steelbore-umbra-cvd-high-contrast} lifts @code{structure} and
 @code{border} to Penumbra Blue Lift (7.13:1) and @code{error} to Sunspot Red
 Lift (7.26:1); all other tokens carry over verbatim. The sibling is itself
 CVD-native and gated by the same method (worst case 13.0).
@@ -3464,7 +3552,7 @@ Slug (machine identifier)
 @code{steelbore-greenalt}
  @tab @code{greenalt-color-palette}
 @item
-@code{steelbore-umbra}
+@code{steelbore-umbra-cvd}
  @tab @code{umbra-color-palette}
 @item
 @code{solarized-dark}
@@ -3697,7 +3785,7 @@ Obligation
 @code{steelbore-biolume}, @code{steelbore-navywhite},
 @code{tokyonight}, @code{steelbore-hanzosteel},
 @code{steelbore-blackpinkpanther}, @code{steelbore-green},
-@code{steelbore-greenalt}, @code{steelbore-umbra} --- each with its
+@code{steelbore-greenalt}, @code{steelbore-umbra-cvd} --- each with its
 @code{-high-contrast} sibling, plus
 @code{steelbore-mono}. Twenty-three themes
  @tab Every one binds the same eleven role tokens, so a theme layer that
@@ -3706,9 +3794,12 @@ then always be answered
 @item
 @strong{SHOULD register}
  @tab The color-vision-deficiency siblings listed in @code{[meta] cvd-set}
-(§11.1.1) --- at v2.18 @code{steelbore-cvd},
-@code{steelbore-cvd-high-contrast}, @code{steelbore-navywhite-cvd}, and
-@code{steelbore-navywhite-cvd-high-contrast}
+(§11.1.1) --- twenty themes since v2.20: a @code{<base>-cvd} and a
+@code{<base>-cvd-high-contrast} for each of @code{steelbore},
+@code{steelbore-navywhite} (v2.18), @code{steelbore-blue},
+@code{steelbore-magnetar}, @code{steelbore-biolume}, @code{tokyonight},
+@code{steelbore-hanzosteel}, @code{steelbore-blackpinkpanther},
+@code{steelbore-green}, and @code{steelbore-greenalt} (v2.20)
  @tab They make a @code{cvd = true} declaration answerable. An application
 that registers none still resolves: the CVD signal falls through
 (§11.6.3, stage 2) and the §18.2.1 tags carry status
