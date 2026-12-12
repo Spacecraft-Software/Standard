@@ -1986,7 +1986,7 @@ Theme slug
  @tab Dark
  @tab Alternate (§11.3)
 @item
-@code{steelbore-umbra}
+@code{steelbore-umbra-cvd}
  @tab Steelbore Umbra
  @tab @code{Umbral Black}
  @tab Dark
@@ -3350,7 +3350,11 @@ they are two readings of one set, not a pair.
 @strong{Added at v2.19 as the family's first CVD-native palette.} Its own role
 tokens pass the §11.1.1 color-vision-deficiency method, so it has no
 @code{-cvd} sibling: a @code{cvd = true} declaration resolves to Umbra itself
-(§11.6.3, stage 2). Retuned from the GLM Umbra proposal, which fell short of
+(§11.6.3, stage 2). @strong{Its slugs carry the @code{-cvd} marker from
+v2.20:} @code{steelbore-umbra-cvd} and @code{steelbore-umbra-cvd-high-contrast},
+renamed from v2.19's @code{steelbore-umbra} and
+@code{steelbore-umbra-high-contrast}, so the name says what the palette is. The
+rename is a breaking slug change: a pin to the old slug no longer resolves. Retuned from the GLM Umbra proposal, which fell short of
 the separability bar twice --- @code{success} against @code{error} at ΔE00 10.5
 under protanopia, and @code{success} against @code{accent} at 10.8 under
 tritanopia. The retune keeps its eclipse-dark canvas, pale corona accent, and
@@ -3419,7 +3423,7 @@ which red, green, yellow, and blue alias @code{error}, @code{success},
 @code{warning}, and @code{accent}. Solar Amber is the family-shared
 @code{warning} tone.
 
-@code{steelbore-umbra-high-contrast} lifts @code{structure} and
+@code{steelbore-umbra-cvd-high-contrast} lifts @code{structure} and
 @code{border} to Penumbra Blue Lift (7.13:1) and @code{error} to Sunspot Red
 Lift (7.26:1); all other tokens carry over verbatim. The sibling is itself
 CVD-native and gated by the same method (worst case 13.0).
@@ -3548,7 +3552,7 @@ Slug (machine identifier)
 @code{steelbore-greenalt}
  @tab @code{greenalt-color-palette}
 @item
-@code{steelbore-umbra}
+@code{steelbore-umbra-cvd}
  @tab @code{umbra-color-palette}
 @item
 @code{solarized-dark}
@@ -3781,7 +3785,7 @@ Obligation
 @code{steelbore-biolume}, @code{steelbore-navywhite},
 @code{tokyonight}, @code{steelbore-hanzosteel},
 @code{steelbore-blackpinkpanther}, @code{steelbore-green},
-@code{steelbore-greenalt}, @code{steelbore-umbra} --- each with its
+@code{steelbore-greenalt}, @code{steelbore-umbra-cvd} --- each with its
 @code{-high-contrast} sibling, plus
 @code{steelbore-mono}. Twenty-three themes
  @tab Every one binds the same eleven role tokens, so a theme layer that
