@@ -1382,7 +1382,7 @@ never a new brand, and never a palette a project declares under §11.4.
 | **Contrast** | WCAG 2.2: every text role ≥4.5:1 on the canvas and both surfaces, and ≥7:1 on the canvas in a `-cvd-high-contrast` sibling or a CVD-native `-high-contrast` sibling; `focus` and `border` ≥3:1 (non-text); ANSI slots 1–15 ≥4.5:1 on the canvas (slot 0 exempt, and on a light canvas the fill slots 7 and 15) |
 | **Perceived contrast** | The WCAG ratio re-derived from the *simulated* pair, under every gated simulation: ≥4.5:1 on the canvas, ≥3:1 on both surfaces. A protanope sees the simulated red, not the authored one |
 
-**The four siblings.** Token names only; the values are in
+**The v2.18 siblings.** Token names only; the values are in
 `steelbore.toml`. Ratios are against each sibling’s canvas (Void Navy,
 or Pearl Silver for NavyWhite); every role clears the method above on
 all three backgrounds.

@@ -2449,7 +2449,7 @@ gated simulation: ≥4.5:1 on the canvas, ≥3:1 on both surfaces.
 A protanope sees the simulated red, not the authored one
 @end multitable
 
-@strong{The four siblings.} Token names only; the values are in
+@strong{The v2.18 siblings.} Token names only; the values are in
 @code{steelbore.toml}. Ratios are against each sibling's canvas
 (Void Navy, or Pearl Silver for NavyWhite); every role clears the method
 above on all three backgrounds.
