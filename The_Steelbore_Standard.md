@@ -29,7 +29,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.20**, updated 2026-12-12 (§14: UTC, ISO
+This document is **version 2.21**, updated 2026-12-13 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -1117,18 +1117,29 @@ the alternates.
 | `steelbore-blue` | Steelbore Blue | `Orbit Navy` | Dark | Alternate (§11.3) |
 | `steelbore-magnetar` | Steelbore Magnetar | `Core Black` | Dark | Alternate (§11.3) |
 | `steelbore-biolume` | Steelbore Biolume | `Circuit Navy` | Dark | Alternate (§11.3) |
-| `steelbore-navywhite` | Steelbore NavyWhite | `Pearl Silver` | **Light** | Alternate (§11.3) — the family’s only light canvas |
+| `steelbore-navywhite` | Steelbore NavyWhite | `Pearl Silver` | **Light** | Alternate (§11.3) — the family light default |
 | `tokyonight` | Tokyo Night | `Night` | Dark | Alternate (§11.3) |
 | `steelbore-hanzosteel` | Steelbore Hanzo Steel | `Sumi Black` | Dark | Alternate (§11.3) |
 | `steelbore-blackpinkpanther` | Steelbore BlackPinkPanther | `Runway Black` | Dark | Alternate (§11.3) — slug reused at v2.08 |
 | `steelbore-green` | Steelbore Green | `Vampire Black` | Dark | Alternate (§11.3) |
 | `steelbore-greenalt` | Steelbore Green Alt | `Vampire Black` | Dark | Alternate (§11.3) |
 | `steelbore-umbra-cvd` | Steelbore Umbra | `Umbral Black` | Dark | Alternate (§11.3) — CVD-native (v2.19) |
+| `steelbore-dawn` | Steelbore Dawn | `Dawn Haze` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-blue-light` | Steelbore Blue Light | `Arctic Haze` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-magnetar-light` | Steelbore Magnetar Light | `Magnetar Haze` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-biolume-light` | Steelbore Biolume Light | `Biolume Haze` | Light | Light palette (§11.3.11, v2.21) |
+| `tokyonight-light` | Tokyo Night Light | `Tokyo Day Haze` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-blackpinkpanther-light` | BlackPinkPanther Light | `Panther Blush` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-green-light` | Steelbore Green Light | `Matrix Paper` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-greenalt-light` | Steelbore Green Alt Light | `Matrix Paper` | Light | Light palette (§11.3.11, v2.21) |
+| `steelbore-umbra-cvd-light` | Steelbore Umbra CVD Light | `Umbra Dawn` | Light | Light palette (§11.3.11, v2.21) — CVD-native |
+| `steelbore-hanzosteel-light` | Hanzo Steel Light | `Hanzo Yellow` | Light | Light palette (§11.3.11, v2.21) |
 
 **Polarity** is the canvas’s light/dark class, and it is normative
 content: §11.6.2 pairs a dark palette with a light one so an application
-can follow the platform’s color-scheme preference. Every conforming
-member is dark-canvas except `steelbore-navywhite`.
+can follow the platform’s color-scheme preference. Until v2.21 every
+conforming member was dark-canvas except `steelbore-navywhite`; v2.21
+adds a light palette for each dark one (§11.3.11).
 
 ## §11.0 — Steelbore Modern (canonical palette)
 
@@ -1332,22 +1343,23 @@ never a new brand, and never a palette a project declares under §11.4.
   base’s canvas and both surface tokens verbatim and changes only the
   tokens that collapse under simulation.
 
-- **Coverage (v2.18, extended v2.20).** v2.18 gave CVD siblings to
-  `steelbore` (Modern) and `steelbore-navywhite`, the family’s dark
-  default and light default, so a CVD user keeps the property across a
-  §11.6.2 light/dark switch. v2.20 extends them to the other eight
-  conforming palettes: `steelbore-blue`, `steelbore-magnetar`,
-  `steelbore-biolume`, `tokyonight`, `steelbore-hanzosteel`,
-  `steelbore-blackpinkpanther`, `steelbore-green`, and
-  `steelbore-greenalt` — twenty sibling themes in all. Four kinds of
-  theme have none, each for a stated reason: `steelbore-mono` is
-  achromatic, so hue carries nothing a CVD sibling could repair;
-  `steelbore-classic` keeps its legacy six-role contract (§11.2) and
-  binds no surface class to gate; the §11.5 fidelity palettes are
-  recorded verbatim and are never adopted; and a CVD-native palette
-  (below) is its own CVD reading. A palette with no CVD sibling is
-  answered by its base theme plus the §18.2.1 tags (§11.6.3 falls
-  through).
+- **Coverage (v2.18, extended v2.20 and v2.21).** v2.18 gave CVD
+  siblings to `steelbore` (Modern) and `steelbore-navywhite`, the
+  family’s dark default and light default, so a CVD user keeps the
+  property across a §11.6.2 light/dark switch. v2.20 extends them to the
+  other eight conforming palettes: `steelbore-blue`,
+  `steelbore-magnetar`, `steelbore-biolume`, `tokyonight`,
+  `steelbore-hanzosteel`, `steelbore-blackpinkpanther`,
+  `steelbore-green`, and `steelbore-greenalt` — twenty sibling themes.
+  v2.21 adds siblings for the nine §11.3.11 light palettes that are not
+  CVD-native, eighteen more — thirty-eight in all. Four kinds of theme
+  have none, each for a stated reason: `steelbore-mono` is achromatic,
+  so hue carries nothing a CVD sibling could repair; `steelbore-classic`
+  keeps its legacy six-role contract (§11.2) and binds no surface class
+  to gate; the §11.5 fidelity palettes are recorded verbatim and are
+  never adopted; and a CVD-native palette (below) is its own CVD
+  reading. A palette with no CVD sibling is answered by its base theme
+  plus the §18.2.1 tags (§11.6.3 falls through).
 
 - **Not a brand color.** Every hex a CVD sibling introduces is
   accessibility-derived, exactly like a high-contrast lift, and may not
@@ -1875,6 +1887,67 @@ Penumbra Blue Lift (7.13:1) and `error` to Sunspot Red Lift (7.26:1);
 all other tokens carry over verbatim. The sibling is itself CVD-native
 and gated by the same method (worst case 13.0).
 
+### §11.3.11 — Light palettes
+
+**Added at v2.21: a light counterpart for every dark §11.1 palette.**
+Before v2.21 NavyWhite (§11.3.4) was the family’s only light canvas, so
+a platform light preference always rendered a different palette from the
+one a project declared. Each dark palette now has its own light palette
+— `steelbore-dawn` for Modern, `<palette>-light` for the others — which
+keeps the dark palette’s hues, deepened to read on a light canvas, with
+its own `-high-contrast` reading (variants darken, as on NavyWhite).
+
+| Slug | Canvas | Foreground (vs canvas) | Accent (vs canvas) |
+|----|----|----|----|
+| `steelbore-dawn` | Dawn Haze | Dawn Ink (14.44:1) | Dawn Plasma (3.48:1) † |
+| `steelbore-blue-light` | Arctic Haze | Arctic Ink (14.53:1) | Electric Blue Deep (5.27:1) |
+| `steelbore-magnetar-light` | Magnetar Haze | Magnetar Ink (14.48:1) | Magnetar Flare (5.31:1) |
+| `steelbore-biolume-light` | Biolume Haze | Biolume Ink (14.47:1) | Biolume Lime Deep (3.55:1) † |
+| `tokyonight-light` | Tokyo Day Haze | Tokyo Day Ink (14.48:1) | Tokyo Day Blue (5.26:1) |
+| `steelbore-blackpinkpanther-light` | Panther Blush | Panther Ink (14.58:1) | Panther Pink Deep (5.29:1) |
+| `steelbore-green-light` | Matrix Paper | Erin Ink (12.05:1) | Erin Deep (4.55:1) † |
+| `steelbore-greenalt-light` | Matrix Paper | Rain Ink (14.25:1) | Rain Jade (5.37:1) |
+| `steelbore-umbra-cvd-light` | Umbra Dawn | Umbra Ink (14.44:1) | Umbra Slate (6.39:1) |
+| `steelbore-hanzosteel-light` | Hanzo Yellow | Hanzo Ink (16.20:1) | Hanzo Crimson (8.56:1) |
+
+- **Status: RECOMMENDED.** The twenty light themes are listed in
+  `[meta] light-set` and SHOULD be registered (§11.6.1). They are not in
+  the must-register set, and a project still adopts exactly one palette
+  under §11.4.
+
+- **Pairing.** `[resolution.pair]` maps each dark palette to its own
+  light palette and back (§11.6.2). Classic has no light palette and
+  pairs to NavyWhite; NavyWhite pairs to Modern.
+
+- **Restricted accents (†).** Three accents keep their hue at 3:1 or
+  more but not 4.5:1, so they are for large text, icons and non-text UI
+  only, under the same `accent-restriction` rule as Steelbore Blue’s
+  Electric Blue: Dawn Plasma (Dawn) and Biolume Lime Deep (Biolume
+  Light) on every background, and Erin Deep (Green Light) on
+  `surface-alt` only — it is AA on the canvas and `surface`. Every other
+  role clears 4.5:1 on all three backgrounds, and the `-high-contrast`
+  readings reach 7:1 on the canvas with AA accents.
+
+- **Hanzo Steel Light is not a deepened copy.** It is deliberately a
+  yellow canvas — Hanzo Ink on Hanzo Yellow, with Hanzo Paper as
+  `surface` and Hanzo Gold Leaf as `surface-alt` — and a crimson accent,
+  Hanzo Crimson.
+
+- **ANSI.** Every light theme binds `info` (following `structure`), the
+  diff trio and the sixteen ANSI slots. Slots 1, 2 and 3 alias `error`,
+  `success` and `warning`; slot 4 is the accent when the accent is blue,
+  otherwise `structure` or a blue of its own; slot 7 is `surface-alt`
+  and slot 15 `surface`, the light fills, which are exempt from the
+  4.5:1 slot floor. Every other slot from 1 to 14 clears 4.5:1 on the
+  canvas.
+
+- **CVD.** The nine light palettes that are not CVD-native have `-cvd`
+  and `-cvd-high-contrast` siblings (§11.1.1); they use AA accents and
+  keep slot 4 on the accent, as the dark siblings do.
+  `steelbore-umbra-cvd-light` is CVD-native like Umbra (§11.3.10): its
+  own tokens pass the gate (worst gated pair about ΔE00 12.5), so it has
+  no sibling and maps to itself under `cvd = true`.
+
 ## §11.4 — Palette Selection
 
 - **Modern is the default.** An artifact that declares nothing uses
@@ -1896,10 +1969,11 @@ and gated by the same method (worst case 13.0).
   `steelbore-mono` is palette-independent and serves them all.
 
 - **A project may declare a light/dark pair.** `steelbore` is the
-  family’s dark default and `steelbore-navywhite` its light one —
-  §11.3.4 is the only light-canvas member. A project may name its own
-  pair in `README.md`, or declare `light = none` with a stated reason to
-  ship dark-only. §11.6.2 defines how the pair is used.
+  family’s dark default and `steelbore-navywhite` its light one; since
+  v2.21 each dark palette also pairs to its own light palette
+  (§11.3.11). A project may name its own pair in `README.md`, or declare
+  `light = none` with a stated reason to ship dark-only. §11.6.2 defines
+  how the pair is used.
 
 - **The canvas is mandatory within its palette.** Substituting a
   different background for a declared palette is non-compliant. The rule
@@ -1957,22 +2031,32 @@ theme lookups use, and it is unchanged by this section. Both forms
 appear in the canonical file, the reference name as the `reference` key
 of each `[palettes.<slug>]` table.
 
-| Slug (machine identifier)    | Reference name                   |
-|------------------------------|----------------------------------|
-| `steelbore`                  | `steelbore-color-palette`        |
-| `steelbore-classic`          | `steelboreclassic-color-palette` |
-| `steelbore-blue`             | `blue-color-palette`             |
-| `steelbore-magnetar`         | `magnetar-color-palette`         |
-| `steelbore-biolume`          | `biolume-color-palette`          |
-| `steelbore-navywhite`        | `navywhite-color-palette`        |
-| `tokyonight`                 | `tokyonight-color-palette`       |
-| `steelbore-hanzosteel`       | `hanzosteel-color-palette`       |
-| `steelbore-blackpinkpanther` | `blackpinkpanther-color-palette` |
-| `steelbore-green`            | `green-color-palette`            |
-| `steelbore-greenalt`         | `greenalt-color-palette`         |
-| `steelbore-umbra-cvd`        | `umbra-color-palette`            |
-| `solarized-dark`             | `solarizeddark-color-palette`    |
-| `solarized-light`            | `solarizedlight-color-palette`   |
+| Slug (machine identifier)          | Reference name                        |
+|------------------------------------|---------------------------------------|
+| `steelbore`                        | `steelbore-color-palette`             |
+| `steelbore-classic`                | `steelboreclassic-color-palette`      |
+| `steelbore-blue`                   | `blue-color-palette`                  |
+| `steelbore-magnetar`               | `magnetar-color-palette`              |
+| `steelbore-biolume`                | `biolume-color-palette`               |
+| `steelbore-navywhite`              | `navywhite-color-palette`             |
+| `tokyonight`                       | `tokyonight-color-palette`            |
+| `steelbore-hanzosteel`             | `hanzosteel-color-palette`            |
+| `steelbore-blackpinkpanther`       | `blackpinkpanther-color-palette`      |
+| `steelbore-green`                  | `green-color-palette`                 |
+| `steelbore-greenalt`               | `greenalt-color-palette`              |
+| `steelbore-umbra-cvd`              | `umbra-color-palette`                 |
+| `steelbore-dawn`                   | `dawn-color-palette`                  |
+| `steelbore-blue-light`             | `bluelight-color-palette`             |
+| `steelbore-magnetar-light`         | `magnetarlight-color-palette`         |
+| `steelbore-biolume-light`          | `biolumelight-color-palette`          |
+| `tokyonight-light`                 | `tokyonightlight-color-palette`       |
+| `steelbore-blackpinkpanther-light` | `blackpinkpantherlight-color-palette` |
+| `steelbore-green-light`            | `greenlight-color-palette`            |
+| `steelbore-greenalt-light`         | `greenaltlight-color-palette`         |
+| `steelbore-umbra-cvd-light`        | `umbralight-color-palette`            |
+| `steelbore-hanzosteel-light`       | `hanzosteellight-color-palette`       |
+| `solarized-dark`                   | `solarizeddark-color-palette`         |
+| `solarized-light`                  | `solarizedlight-color-palette`        |
 
 ————————————————————————
 
@@ -2101,7 +2185,8 @@ eleven-role contract:
 | Obligation | Themes | Why |
 |----|----|----|
 | **MUST register** | The eleven conforming palettes — `steelbore`, `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `steelbore-navywhite`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, `steelbore-greenalt`, `steelbore-umbra-cvd` — each with its `-high-contrast` sibling, plus `steelbore-mono`. Twenty-three themes | Every one binds the same eleven role tokens, so a theme layer that reads `steelbore.toml` registers them in a loop. A declaration can then always be answered |
-| **SHOULD register** | The color-vision-deficiency siblings listed in `[meta] cvd-set` (§11.1.1) — twenty themes since v2.20: a `<base>-cvd` and a `<base>-cvd-high-contrast` for each of `steelbore`, `steelbore-navywhite` (v2.18), `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, and `steelbore-greenalt` (v2.20) | They make a `cvd = true` declaration answerable. An application that registers none still resolves: the CVD signal falls through (§11.6.3, stage 2) and the §18.2.1 tags carry status |
+| **SHOULD register** | The color-vision-deficiency siblings listed in `[meta] cvd-set` (§11.1.1) — thirty-eight themes since v2.21: a `<base>-cvd` and a `<base>-cvd-high-contrast` for each of `steelbore`, `steelbore-navywhite` (v2.18), `steelbore-blue`, `steelbore-magnetar`, `steelbore-biolume`, `tokyonight`, `steelbore-hanzosteel`, `steelbore-blackpinkpanther`, `steelbore-green`, and `steelbore-greenalt` (v2.20), and for the nine §11.3.11 light palettes that are not CVD-native (v2.21) | They make a `cvd = true` declaration answerable. An application that registers none still resolves: the CVD signal falls through (§11.6.3, stage 2) and the §18.2.1 tags carry status |
+| **SHOULD register** | The light palettes listed in `[meta] light-set` (§11.3.11, v2.21) — ten palettes, each with its `-high-contrast` reading: twenty themes. The CVD siblings of the nine that are not CVD-native are in `[meta] cvd-set`, above | They let a light preference stay inside the declared palette (§11.6.2). An application that registers none still resolves: an unregistered counterpart falls through (§11.6.3) |
 | **MAY register** | `steelbore-classic` and `steelbore-classic-high-contrast` | Classic keeps the legacy six-role contract (§11.2) and defines no surface class, so it is registrable only by an application that implements that contract as well |
 | **MUST NOT register** | A §11.5 fidelity palette, other than as an explicitly user-selectable extra | §11.5 bars adoption, and this section is not a route around it |
 
@@ -2117,11 +2202,11 @@ is declared.
 
 ### §11.6.2 — Light and dark
 
-Every conforming palette but one is dark-canvas; `steelbore-navywhite`
-(§11.3.4) is the family’s only light-canvas member. A platform light
-preference therefore cannot be answered by lifting a token — it can only
-be answered by rendering a different palette, and §11.4 has to be read
-precisely for that to be legal.
+Since v2.21 every dark palette has its own light palette (§11.3.11), and
+`steelbore-navywhite` (§11.3.4) stays the family light default. Either
+way a platform light preference cannot be answered by lifting a token —
+it can only be answered by rendering a different palette, and §11.4 has
+to be read precisely for that to be legal.
 
 **Switching is not mixing.** §11.4 forbids *combining* tokens from two
 palettes in one interface, because the contrast guarantees are computed
@@ -2149,7 +2234,7 @@ defaults apply:
 | Platform preference | Family default | With a declared pair |
 |----|----|----|
 | Prefer dark | `steelbore` | The project’s declared dark member |
-| Prefer light | `steelbore-navywhite` | The project’s declared light counterpart |
+| Prefer light | The palette’s own light palette from `[resolution.pair]` (`steelbore-dawn` for Modern, v2.21) | The project’s declared light counterpart |
 | No preference | Source 5 does not fire — resolution falls through | Source 5 does not fire — resolution falls through |
 
 - **A dark-only project declares it.** A project whose identity does not
@@ -3676,7 +3761,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.20 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.21 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
