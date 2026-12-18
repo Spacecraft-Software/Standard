@@ -113,5 +113,4 @@ The standard governs itself. Most-pertinent rules for work in this repo:
 | `.github/workflows/ci.yml` | Tracked | CI: `reuse lint` + config validation on every PR and push to `main` |
 | `.github/validate-configs.py` | Tracked | Config parser invoked by CI — JSON/JSONC/TOML/YAML, auto-discovers files |
 | `.gitignore` | Tracked | Excludes generated outputs, TeX aux files, agent-local files |
-| `AGENTS.md` | Tracked | **This file** — authoritative agent guidance (§5.7) |
-| `CLAUDE.md` | Tracked | `@AGENTS.md` import plus Claude-Code-only context (§5.7) |
+| `AGENTS.md` | Tracked | **This file** — the only agent context file (§5.7); no `CLAUDE.md` |
