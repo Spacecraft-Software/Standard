@@ -5,11 +5,11 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.20
+@settitle The Steelbore Standard 2.22
 @c %**end of header
 
-@set VERSION 2.21
-@set UPDATED 2026-12-13
+@set VERSION 2.22
+@set UPDATED 2026-12-18
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
 @copying
@@ -1132,66 +1132,87 @@ Multi-licensed skills
 @node Agent Context Files
 @section §5.7 — Agent Context Files
 
-Coding agents load a project's root context file into their window at the
-start of every session. Different harnesses read different filenames ---
+Coding agents load a project's context file into their window at the
+start of every session. Harnesses once disagreed about the filename ---
 @code{AGENTS.md} is the cross-vendor convention (Codex CLI, Cursor, Aider,
-OpenCode, Goose, Gemini CLI), while Claude Code reads @code{CLAUDE.md}.
-Maintaining both as parallel prose guarantees drift: the two copies are
-edited in different sessions, diverge, and the agent that reads the stale
-one is misinformed. This section fixes a single source of truth.
+OpenCode, Goose, Gemini CLI), and Claude Code read only @code{CLAUDE.md}.
+Any second file drifts: the two copies are edited in different sessions,
+diverge, and the agent that reads the stale one is misinformed. Since
+Claude Code 2.1.277 reads @code{AGENTS.md} whenever no @code{CLAUDE.md} is
+present, a single file now serves every harness, and this section requires
+exactly that.
 
-@strong{@code{AGENTS.md} is the authority.} Every project @strong{must}
-ship an @code{AGENTS.md} at its root, in addition to the §5.2 posture
-files. It is harness-neutral: it carries the project's build, test, and
-lint commands, architectural invariants, forbidden patterns, repository
-layout, and any fact an agent cannot infer from the code itself.
+@strong{@code{AGENTS.md} is the only agent context file.} Every project
+@strong{must} ship an @code{AGENTS.md} at its root, in addition to the §5.2
+posture files. It carries the project's build, test, and lint commands,
+architectural invariants, forbidden patterns, repository layout, and any
+fact an agent cannot infer from the code itself. A project @strong{must
+not} ship a @code{CLAUDE.md}, @code{CLAUDE.local.md},
+@code{.claude/CLAUDE.md}, @code{AGENT.md}, @code{GEMINI.md},
+@code{.cursorrules}, or any other harness-specific context file, at the
+root or in any subdirectory. A subdirectory that needs its own context
+gets a nested @code{AGENTS.md}.
 
-@strong{@code{CLAUDE.md} is a thin overlay, and is also required.} Claude
-Code reads @code{CLAUDE.md} and does @emph{not} read @code{AGENTS.md}, so a
-project shipping only an @code{AGENTS.md} gives a Claude session no project
-context at all. The file @strong{must} consist of an @code{@@AGENTS.md}
-import followed only by content that is meaningless to a non-Claude harness
---- Skill-tool invocations, @code{.claude/} paths, Claude Code slash
-commands, and Claude-client MCP configuration. It @strong{must not}
-restate, summarize, or mirror @code{AGENTS.md}. Where there is nothing
-Claude-only to say, the import and its note are the whole file:
+@strong{Harness-specific content lives in @code{AGENTS.md}.} Content that
+only one harness can act on --- Claude Code Skill-tool invocations,
+@code{.claude/} paths, slash commands, client MCP configuration --- goes in
+@code{AGENTS.md} under a heading that names the harness (for example
+@code{## Claude Code}). Other harnesses read past it harmlessly. Such a
+section @strong{must not} restate rules stated elsewhere in the file.
 
-@example
-# CLAUDE.md
+@strong{Why a second file is forbidden, not merely discouraged.} Claude
+Code falls back to @code{AGENTS.md} only when there is no @code{CLAUDE.md}
+in the working directory or in any directory above it. A single
+@code{CLAUDE.md} therefore hides every @code{AGENTS.md} beneath it --- a
+workspace-level @code{CLAUDE.md} silences every project nested under it.
+With no @code{CLAUDE.md} present, Claude Code walks up the tree and loads
+every @code{AGENTS.md} it finds, so a nested project receives its
+ancestors' context as well as its own. The user-level
+@code{~/.claude/CLAUDE.md} sits outside every project, does not block the
+fallback, and is not governed by this section.
 
-@@AGENTS.md
+@strong{A harness that cannot read @code{AGENTS.md}} is pointed at it
+through the harness's own configuration (for example Gemini CLI's
+@code{context.fileName} setting in a tracked @file{.gemini/settings.json}),
+never through a second context file. Where no such setting exists, that
+is a case for an exception, not a reason to add the file.
 
-> Record project knowledge in `AGENTS.md`, not here. This file holds
-> only Claude-Code-only context.
-@end example
+@strong{Exceptions.} A project may ship a second context file only where
+the maintainer has explicitly agreed an exception for that repository.
+The exception is recorded in the project's @code{AGENTS.md} under
+@code{## Context-file exception}, naming the file, the reason, and the
+ISO 8601 date it was agreed. The permitted file is then a thin overlay:
+an @code{@@AGENTS.md} import (or the harness's equivalent reference)
+followed only by what that harness alone needs, never a restatement. An
+agent never creates an exception on its own judgment, and an exception for
+one repository never carries to another.
 
 @strong{Mandatory rules:}
 
-@multitable {No secrets} {New project knowledge --- a build command, an invariant, a gotcha --- MUST be written to @code{AGENTS.md}. An agent or maintainer adds to @code{CLAUDE.md} only when the fact is meaningless to a harness that is not Claude Code. "Update the context file" always means @code{AGENTS.md}.}
+@multitable {Generated blocks} {@code{AGENTS.md} is the project's only agent context file. "Update the context file" always means @code{AGENTS.md}. An agent that finds a @code{CLAUDE.md} merges and removes it.}
 @headitem
 Rule
  @tab Detail
 @item
-Write to @code{AGENTS.md}
- @tab New project knowledge --- a build command, an invariant, a gotcha
---- MUST be written to @code{AGENTS.md}. An agent or maintainer adds to
-@code{CLAUDE.md} only when the fact is meaningless to a harness that is
-not Claude Code. "Update the context file" always means
-@code{AGENTS.md}.
+One file
+ @tab @code{AGENTS.md} is the project's only agent context file. "Update
+the context file" always means @code{AGENTS.md}. An agent that finds a
+@code{CLAUDE.md} or other harness file in a project without a recorded
+exception merges anything unique into @code{AGENTS.md} and removes the
+file in the same change.
 @item
 No duplication
- @tab A rule stated in @code{AGENTS.md} MUST NOT be restated in
-@code{CLAUDE.md}. Instructions of the form "keep these two files in sync"
-are evidence the split is wrong and MUST be removed rather than honored.
+ @tab Instructions of the form "keep these two files in sync" are
+evidence of a forbidden second file and MUST be removed rather than
+honored.
 @item
-Both tracked
- @tab Both files are version-controlled artifacts, not agent-local
-scratch, and both are required. A @code{.gitignore} entry for either one
-breaks the @code{@@AGENTS.md} import on a fresh clone and hides project
-knowledge from every contributor who did not author it.
+Tracked
+ @tab @code{AGENTS.md} is a version-controlled artifact, not agent-local
+scratch. A @code{.gitignore} entry for it hides project knowledge from
+every contributor who did not author it.
 @item
 No secrets
- @tab Because they are tracked and published, context files are subject
+ @tab Because it is tracked and published, the context file is subject
 to the same hygiene as any other repository file: no credentials,
 tokens, keys, private hostnames or network topology, or personal
 filesystem paths. A context file that was previously ignored MUST be
@@ -1199,21 +1220,20 @@ reviewed for sensitive content @strong{before} it is un-ignored.
 @item
 Generated blocks
  @tab Tooling that renders managed regions into context files (rule
-synchronizers, task systems) MUST target @code{AGENTS.md} only. Writing
-the same block into both files reintroduces the duplication the import
-exists to remove.
+synchronizers, task systems) MUST target @code{AGENTS.md} only.
+@item
+Workspaces too
+ @tab A directory that holds several projects (an umbrella workspace, a
+monorepo root) follows the same rule: an @code{AGENTS.md}, never a
+@code{CLAUDE.md}, because a @code{CLAUDE.md} there would hide every
+project's @code{AGENTS.md} from Claude Code.
 @end multitable
 
-A relative import resolves against the file containing it, never against
-the working directory, so each project's @code{CLAUDE.md} reaches its own
-@code{AGENTS.md}. Claude Code walks up the directory tree and concatenates
-every @code{CLAUDE.md} it finds, so a project nested under another
-inherits the ancestor's context in addition to its own --- which is why an
-ancestor file must not restate what a child already says.
-
-Other harness-specific files (@code{GEMINI.md}, @code{.cursorrules}, and
-similar) follow the @code{CLAUDE.md} pattern: import or reference
-@code{AGENTS.md}, then add only what is specific to that harness.
+@strong{Migration.} A project still carrying a @code{CLAUDE.md} from the
+v2.21 overlay pattern merges any Claude-only content into a harness
+section of @code{AGENTS.md}, drops the @code{@@AGENTS.md} import line and
+the "record project knowledge in AGENTS.md" note, and deletes the file.
+A project that had only a @code{CLAUDE.md} renames it to @code{AGENTS.md}.
 
 @iftex
 @bigskip@hrule@bigskip
@@ -5206,8 +5226,8 @@ SHOULD also be excluded from the file context agents are given
 without bound, and an agent that reads its own log wastes context on
 data it cannot act upon.
 
-This does not conflict with §5.7, which requires @code{AGENTS.md} and
-@code{CLAUDE.md} to be tracked.  Those are context files that carry
+This does not conflict with §5.7, which requires @code{AGENTS.md} to be
+tracked.  That is the context file that carries
 project knowledge a fresh clone needs; the log is a local measurement
 record that a fresh clone has no use for.
 
@@ -7596,13 +7616,14 @@ skill directory carries a @code{LICENSE} (§4.3 naming, byte-identical to
 the repo root, a regular file) and every bundle ships it --- N/A for
 projects that ship no skills
 @item
-☐ @strong{§5.7} Agent context files: @code{AGENTS.md} and
-@code{CLAUDE.md} both present at the repository root and
-version-controlled; @code{CLAUDE.md} is an @code{@@AGENTS.md} import plus
-Claude-only content and restates nothing;
-neither file is gitignored; no credentials, private hostnames, or personal
-filesystem paths in either; managed blocks rendered into @code{AGENTS.md}
-only
+☐ @strong{§5.7} Agent context files: @code{AGENTS.md} present at the
+repository root, version-controlled and not gitignored; no
+@code{CLAUDE.md}, @code{AGENT.md}, @code{GEMINI.md}, @code{.cursorrules} or
+other harness-specific context file anywhere in the tree unless an
+exception is recorded under @code{## Context-file exception}; harness-only
+content sits in a named harness section of @code{AGENTS.md}; no
+credentials, private hostnames, or personal filesystem paths; managed
+blocks rendered into @code{AGENTS.md} only
 @item
 ☐ @strong{§6.1} POSIX-compliant CLI/system tools
 @item
@@ -7841,7 +7862,7 @@ Resolving or declaring the system theme (§11.6)
 Implementing or auditing accessibility (§18)
  @tab @code{spacecraft-accessibility-support}
 @item
-Authoring @code{AGENTS.md} / @code{CLAUDE.md} (§5.7)
+Authoring @code{AGENTS.md} (§5.7)
  @tab @code{spacecraft-agentic-cli}
 @item
 All other Spacecraft Software work

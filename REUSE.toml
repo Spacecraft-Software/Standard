@@ -8,11 +8,11 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# Agent context files (§5.7). Tracked artifacts, so they need REUSE coverage; they
-# carry no inline SPDX tags because CLAUDE.md's first non-heading line must be the
-# bare `@AGENTS.md` import. Document-class → CC-BY-SA-4.0.
+# Agent context file (§5.7). Tracked, so it needs REUSE coverage; the override
+# keeps it covered even if its inline header is edited away. Document-class →
+# CC-BY-SA-4.0.
 [[annotations]]
-path = ["AGENTS.md", "CLAUDE.md"]
+path = ["AGENTS.md"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
