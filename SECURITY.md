@@ -40,7 +40,7 @@ requires, and the consequence — that is usually faster to act on than a patch.
 
 | | |
 |---|---|
-| Acknowledgement | within 7 days |
+| Acknowledgment | within 7 days |
 | Assessment | within 30 days |
 | Supported versions | the current published version only; the Standard is not branched |
 | Disclosure | coordinated; a corrective version lands before any public description |

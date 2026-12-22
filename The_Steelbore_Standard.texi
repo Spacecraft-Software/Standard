@@ -5,11 +5,11 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.22
+@settitle The Steelbore Standard 2.23
 @c %**end of header
 
-@set VERSION 2.22
-@set UPDATED 2026-12-18
+@set VERSION 2.23
+@set UPDATED 2026-12-22
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
 @copying
@@ -19,7 +19,7 @@ Copyright @copyright{} 2026 Mohamed Hammad & Spacecraft Software.
 
 @quotation
 This document is licensed under the Creative Commons Attribution-ShareAlike
-4.0 International License (CC-BY-SA-4.0).  To view a copy of this licence,
+4.0 International License (CC-BY-SA-4.0).  To view a copy of this license,
 visit @url{https://creativecommons.org/licenses/by-sa/4.0/}.
 @end quotation
 @end copying
@@ -54,7 +54,7 @@ Maintained by Mohamed Hammad
 @end ifnottex
 
 @menu
-* Preamble::                    §1 — Preamble and changelog.
+* Preamble::                    §1 — Preamble, working language, changelog.
 * Naming Convention::           §2 — Aerospace, Sci-Fi & AI naming.
 * Priority Hierarchy::          §3 — Non-negotiable priority order.
 * Licensing::                   §4 — Licensing & compliance.
@@ -109,8 +109,47 @@ Versioning of project codenames (see §2) and versioning of the standard
 are separate concerns.
 
 @menu
+* Working Language::
 * Changelog::
 @end menu
+
+@node Working Language
+@section §1.1 — Working Language: American English
+@strong{AI and LLM agents MUST use American English in everything they
+write}, unless the maintainer explicitly instructs otherwise. This is the
+default for every agent, model, and harness, and it needs no reminder: an
+agent does not ask which variety to use, and does not switch because the
+surrounding text, a source it read, or its own training leans another way.
+
+It covers everything an agent produces:
+
+@itemize
+@item
+@strong{Communication} --- chat replies, questions, progress reports,
+summaries, and messages to people or to other agents.
+@item
+@strong{Code} --- the identifiers it names, comments, docstrings, log and
+error messages, CLI help, and user-interface text.
+@item
+@strong{Written artifacts} --- documentation, specifications, changelogs,
+commit messages, pull requests, issues, and reviews.
+@end itemize
+
+American English means American spelling, vocabulary, and punctuation:
+@emph{color}, @emph{behavior}, @emph{license} (noun and verb),
+@emph{optimize}, @emph{center}, @emph{canceled}. Dates, times, and units
+are not a language choice; they follow §14.
+
+@strong{Only the maintainer lifts the rule}, by an explicit instruction,
+and only for the scope that instruction names. A request for a translation
+or for localized text is such an instruction for that text.
+
+@strong{Text the agent does not own is left as it is:} verbatim quotations,
+license texts and upstream files (§4.2), proper names, and identifiers
+already fixed by an existing API, file format, or protocol. Existing prose
+in another variety is corrected when it is next edited; this section does
+not require a separate conversion pass. Human contributors are encouraged,
+not required, to follow it.
 
 @node Changelog
 @section Changelog
@@ -574,7 +613,7 @@ MUST NOT weaken them for any test, conformance, differential, or fuzz run.
 @strong{Every Rust crate at Category C or above (§19.1) carries a canary
 test} that fails when the build it runs in has overflow checks off, so a
 weakened build reports itself instead of passing quietly.
-@code{cfg(overflow_checks)} is unstable, so the canary checks behaviour:
+@code{cfg(overflow_checks)} is unstable, so the canary checks behavior:
 @example
 #[test]
 fn overflow_checks_are_on() @{
@@ -597,11 +636,11 @@ present. Fuzz targets are built with debug assertions and overflow checks on
 (@code{cargo fuzz}'s default unless @code{-O} is passed; pass @code{-a} with
 @code{-O}).
 @item
-@strong{Overflow checks are a test-time detector, not a defence.} They are
+@strong{Overflow checks are a test-time detector, not a defense.} They are
 absent from a default release build, so arithmetic on untrusted input ---
 lengths, offsets, counts, indices, sizes read from a file or the network ---
 MUST use explicit @code{checked_*}, @code{saturating_*}, or @code{wrapping_*}
-operations (or @code{std::num::Wrapping}) that state the intended behaviour,
+operations (or @code{std::num::Wrapping}) that state the intended behavior,
 and MUST surface a checked failure as an error (§3.1), not a panic. A crate
 that ships with @code{overflow-checks = true} in @code{[profile.release]}
 records that as an applied flag (§3.2) and still follows this item.
@@ -936,7 +975,7 @@ GPL/AGPL license (§4.1) for binding terms
 reporting, license-of-contributions
 @item
 @code{SECURITY.md}
- @tab Private reporting channel, acknowledgement target, supported
+ @tab Private reporting channel, acknowledgment target, supported
 versions, and coordinated-disclosure terms (§26.1)
 @item
 @code{LICENSES/}
@@ -1824,7 +1863,7 @@ installed copy is used, and where none exists the artifact degrades to a
 system font without ever opening a connection. An artifact that needs the
 face to render faithfully for every reader @strong{may} additionally ship
 the font file beside itself and list it after the @code{local()} entry ---
-§12's licence whitelist (OFL, Apache-2.0, UFL, CC0) exists precisely so
+§12's license whitelist (OFL, Apache-2.0, UFL, CC0) exists precisely so
 those files may be redistributed. Bundling is a fidelity choice; what this
 section forbids is the third-party fetch, which neither form makes. §12
 names Google Fonts as a place to @emph{verify} a font is freely licensed;
@@ -2838,7 +2877,7 @@ does not apply under high contrast.
 @strong{Renamed from BlackPinkPanther at v2.08.} The palette is anchored on
 Plasma Magenta --- violet-magenta, not pink --- so the old name described
 something it is not. @code{steelbore-blackpinkpanther} now names a different
-palette (§11.3.7); a consumer pinned to that slug renders different colours,
+palette (§11.3.7); a consumer pinned to that slug renders different colors,
 and §11.3.7 records the break.
 
 Anchored on @strong{Core Black} and @strong{Plasma Magenta}.
@@ -2858,7 +2897,7 @@ Role token
  @tab 1.11:1
 @item
 @code{surface-alt}
- @tab Dark Grey
+ @tab Dark Gray
  @tab 1.25:1
 @item
 @code{foreground}
@@ -3123,7 +3162,7 @@ other six carry over verbatim.
 Anchored on @strong{Sumi Black} and @strong{Hanzo Gold}. The palette's
 colors are drawn from the poster art for @emph{Kill Bill Vol. 1}; the name
 is the standard's own, so that a published specification does not carry a
-film title it has no licence to. Sumi Black is the family's @strong{only
+film title it has no license to. Sumi Black is the family's @strong{only
 pure-black canvas} --- every other member, light or dark, tints its ground.
 
 @multitable {@code{surface-alt}} {Scabbard Slate} {vs canvas}
@@ -3209,7 +3248,7 @@ carries over verbatim.
 @strong{This slug changed meaning at v2.08, and the change is silent.} Until
 v2.07 @code{steelbore-blackpinkpanther} named the violet palette now called
 Steelbore Magnetar (§11.3.2). A project pinned to the slug renders different
-colours and gets no error --- the worst failure mode a rename has. It is
+colors and gets no error --- the worst failure mode a rename has. It is
 accepted knowingly rather than hidden: the slug is embedded across roughly
 fifteen projects, migrating them is deferred, and this paragraph exists so no
 reader meets the change by accident.
@@ -3358,8 +3397,8 @@ here is cheaper than an implementor discovering it.
 
 @strong{A consequence worth stating:} @code{foreground}, @code{structure}
 and @code{success} are all greens, so they are separated by luminance rather
-than hue. §18.2.1 already forbids colour as the sole carrier of meaning, and
-this palette is the clearest case for it --- every coloured status here carries
+than hue. §18.2.1 already forbids color as the sole carrier of meaning, and
+this palette is the clearest case for it --- every colored status here carries
 its @code{[OK]}, @code{[WARN]} or @code{[ERROR]} tag.
 
 @code{steelbore-green-high-contrast} lifts @code{structure}/@code{border}
@@ -3367,7 +3406,7 @@ to Lucky Lift (7.87:1) and @code{success} to Cascade Lift (7.65:1).
 
 @subsection §11.3.9 — Steelbore Green Alt
 
-The same colours as §11.3.8 with the two brightest roles exchanged:
+The same colors as §11.3.8 with the two brightest roles exchanged:
 @code{foreground} is @strong{Rain Wash}, a near-white with a green cast, and
 @strong{Erin} becomes @code{accent} and @code{focus}. Long prose then
 reads in a neutral rather than in saturated green, and the Matrix green draws
@@ -3663,14 +3702,14 @@ around it.} §11 names the palettes, fixes the role each token plays, and
 says which palette a project may adopt — it no longer restates the values
 themselves. Before v2.03 it carried them in full and declared itself
 authoritative where the two disagreed; that clause existed because there
-were two copies of every colour and something had to break the tie. There
+were two copies of every color and something had to break the tie. There
 is now one copy, so there is no tie to break: a value has exactly one
-definition, and changing a colour is a single edit rather than an edit plus
+definition, and changing a color is a single edit rather than an edit plus
 a search for every place the old value was restated.
 
 The consequence is deliberate and worth stating plainly: §11 can no longer
 be implemented from this document alone. A reader needs
-@code{steelbore.toml} to obtain any colour. What this document still
+@code{steelbore.toml} to obtain any color. What this document still
 supplies, and what an implementor cannot get from the file by itself, is
 which roles exist, which are mandatory, what the contrast guarantee covers,
 and which palettes are adoptable.
@@ -5401,7 +5440,7 @@ When implementing features or writing code based on a Product Requirements Docum
 
 @section §17.1 — Progress Reporting Format
 
-A progress report is a title line followed by a block of labelled rows, one row per tracked track. Every row carries its own 20-cell bar, its own percentage, and a short description of what the track is, so each figure is legible on its own line rather than compressed into a shared summary line, and a reader who does not know the plan can still tell what each bar measures.
+A progress report is a title line followed by a block of labeled rows, one row per tracked track. Every row carries its own 20-cell bar, its own percentage, and a short description of what the track is, so each figure is legible on its own line rather than compressed into a shared summary line, and a reader who does not know the plan can still tell what each bar measures.
 
 @strong{Format template:}
 @example
@@ -5870,7 +5909,7 @@ element announces a name and a role.
 foreground-on-background, and record the ratios (§11).
 @item
 @strong{Color-vision deficiency:} confirm every state survives a grayscale
-rendering (no unlabelled state disappears when hue is stripped), and that
+rendering (no unlabeled state disappears when hue is stripped), and that
 any CVD sibling the application ships passes the §11.1.1 method (§18.6).
 @item
 @strong{Keyboard:} complete every primary task without a pointing device.
@@ -5915,7 +5954,7 @@ or nothing at all --- entirely at the maintainer's discretion (§5.4).
 character grid, or a widget tree with roles and names. Games satisfy
 neither. They are real-time simulations rendering custom, non-widget
 interfaces where play itself is the purpose, and the accessibility
-techniques that suit them (remappable controls, colorblind-safe signalling,
+techniques that suit them (remappable controls, colorblind-safe signaling,
 subtitles, difficulty options) are a different discipline from the one §18
 codifies. Mandating §18 on a game would enforce the wrong requirements at
 disproportionate cost.
@@ -5969,7 +6008,7 @@ independent of accessibility.
 NVDA, Orca, and VoiceOver. Capturing them collides with a screen reader the
 player may be running.
 @item
-@strong{Colorblind-safe signalling} --- pair hue with shape, icon, or text
+@strong{Colorblind-safe signaling} --- pair hue with shape, icon, or text
 so status does not rest on color alone.
 @item
 @strong{Subtitles and captions} for spoken or plot-critical audio.
@@ -6000,7 +6039,7 @@ low-vision axis §18.1 serves, and the two compose rather than merge.
 @item
 @strong{The tags stay.} §18.2.1 is unchanged: no theme, CVD siblings
 included, may signal status by color alone. A CVD sibling makes color
-@emph{also} work; it does not license color-only signalling.
+@emph{also} work; it does not license color-only signaling.
 @item
 @strong{Non-color cues beyond status tags.} Diffs keep their leading
 @code{+} / @code{-} sigils and never rely on line fills alone; chart and
@@ -6056,7 +6095,7 @@ inventing private ones.
 
 §3 fixes the priority order for every artifact; it does not say how much
 @emph{evidence} a given artifact owes. A bootloader that leaves a machine
-unbootable and a colour-palette skill that renders a swatch wrong are both
+unbootable and a color-palette skill that renders a swatch wrong are both
 governed by this standard, and until now both were governed identically.
 Uniform obligation on unequal consequence produces one of two failures: the
 small artifact carries ceremony it does not need, or the critical one carries
@@ -6386,7 +6425,7 @@ carries no agreed weight, and this standard has used @code{must},
 @code{MUST}, and @code{shall} interchangeably. New and revised normative text
 uses the forms above. Existing occurrences are migrated as their sections are
 next revised; until then @code{must} and @code{MUST} in this standard are read
-as @code{shall}. Capitalisation is not significant: @code{shall} and
+as @code{shall}. Capitalization is not significant: @code{shall} and
 @code{SHALL} are the same obligation, and emphasis is carried by
 @code{@@strong@{@}} where needed.
 
@@ -6485,7 +6524,7 @@ The set is
 @item
 @strong{Complete}
  @tab Covers every stated need, including error, degraded, and shutdown
-behaviour, which is where hobby specifications habitually stop.
+behavior, which is where hobby specifications habitually stop.
 @item
 @strong{Consistent}
  @tab No requirement contradicts another, and one term means one thing
@@ -6527,7 +6566,7 @@ unbounded obligation nobody can verify.
 @strong{No comparatives without a baseline.} @code{faster}, @code{smaller},
 @code{better} require a named reference point and a measurement.
 @item
-@strong{No implementation in a requirement.} Name the observable behaviour, not
+@strong{No implementation in a requirement.} Name the observable behavior, not
 the crate, the data structure, or the algorithm. Those belong to the design
 record and change without the obligation changing.
 @item
@@ -6535,7 +6574,7 @@ record and change without the obligation changing.
 input shall be rejected'', which leaves nobody responsible.
 @item
 @strong{Positive statement where possible.} A prohibition is verifiable only if
-the prohibited condition is observable; prefer stating the required behaviour.
+the prohibited condition is observable; prefer stating the required behavior.
 @item
 @strong{No rationale inside the requirement.} The rationale is an attribute
 (§20.3). Prose reasoning inside a requirement sentence becomes accidentally
@@ -6610,7 +6649,7 @@ Method
 @item
 @strong{Test}
  @tab Executing the software against defined inputs and comparing to expected
-results. The default for behavioural requirements.
+results. The default for behavioral requirements.
 @item
 @strong{Analysis}
  @tab Reasoning over the artifact rather than running it: static analysis,
@@ -7041,7 +7080,7 @@ Contract
  @tab Names, types, ranges, units (§14 metric), encodings (§6.5 UTF-8), and
 required ordering.
 @item
-Error behaviour
+Error behavior
  @tab What the interface does with invalid input, and what the consumer may
 rely on: exit codes, error types, partial-write guarantees.
 @item
@@ -7103,7 +7142,7 @@ made it, in the consumer's terms rather than the implementation's.
 @chapter §24 — Reuse & Third-Party Qualification
 
 §4.2 and §4.3 settle the @emph{legal} question about code this organization did
-not write: preserve the notices, ship the licence, tag the file. They say
+not write: preserve the notices, ship the license, tag the file. They say
 nothing about the @emph{engineering} question, which is whether the dependency
 is fit to be trusted with the stability, performance, and security priorities of
 §3. A crate that is perfectly licensed and unmaintained is compliant today and a
@@ -7135,7 +7174,7 @@ Purpose
 written by hand without it.
 @item
 Provenance
- @tab Upstream repository, maintainer or organization, and the licence as
+ @tab Upstream repository, maintainer or organization, and the license as
 recorded under §4.2.
 @item
 Maintenance
@@ -7164,13 +7203,13 @@ absorb the functionality. Written before adoption, when the answer is cheap.
 @node Qualification Gates
 @section §24.2 — Adopting a Dependency
 
-@multitable {Unqualified in Category A} {Software that cannot be qualified --- closed source, no source archive, no licence, or unauditable --- shall not appear in a Category A path, and shall not be introduced into a Category B path without a tailoring-register entry (§19.5).}
+@multitable {Unqualified in Category A} {Software that cannot be qualified --- closed source, no source archive, no license, or unauditable --- shall not appear in a Category A path, and shall not be introduced into a Category B path without a tailoring-register entry (§19.5).}
 @headitem
 Rule
  @tab Detail
 @item
 Audit before adoption
- @tab @code{cargo audit} and @code{cargo deny} (licence, advisory, source, and
+ @tab @code{cargo audit} and @code{cargo deny} (license, advisory, source, and
 duplicate policy) run before the dependency enters the lockfile, and in CI
 thereafter --- extending the §3.3 rule from a one-time check to a standing gate.
 @item
@@ -7185,7 +7224,7 @@ in-tree under §4.2 is preferred to depending on a repository nobody is
 watching, and to the §6.4 outbound submission that upstreaming would require.
 @item
 Unqualified software in Category A
- @tab Software that cannot be qualified --- unavailable source, no licence,
+ @tab Software that cannot be qualified --- unavailable source, no license,
 unauditable, or unbuildable from source --- shall not appear in a Category A
 path, and shall not enter a Category B path without a tailoring-register entry
 (§19.5).
@@ -7278,7 +7317,7 @@ artifact means re-entering at that gate.
 @section §25.2 — Anomalies
 
 An anomaly is any observed departure from a requirement, a budget, an
-interface contract, or documented behaviour --- including one found by the
+interface contract, or documented behavior --- including one found by the
 maintainer before anyone else sees it. Anomalies are recorded in the project's
 issue tracker under the authorized namespaces of §6.4, never in a private note.
 
@@ -7298,7 +7337,7 @@ ceiling is exceeded, with a workaround available. Blocks release for Category A
 and B unless carried with a dated justification in the manifest.
 @item
 @strong{S3 --- Minor}
- @tab Incorrect behaviour with a straightforward workaround, or a cosmetic
+ @tab Incorrect behavior with a straightforward workaround, or a cosmetic
 defect in a documented surface. Carried in known issues.
 @item
 @strong{S4 --- Cosmetic}
@@ -7319,7 +7358,7 @@ and passes on the fix is committed, citing the anomaly identifier. Closing by
 inspection permits the same defect to return unnoticed.
 @item
 Traced to a requirement
- @tab Where an anomaly reveals that no requirement covered the behaviour, the
+ @tab Where an anomaly reveals that no requirement covered the behavior, the
 requirement set is amended (§20) --- the anomaly found a specification gap, not
 only a bug.
 @item
@@ -7406,7 +7445,7 @@ against an unstated expectation.
 but no file tells a finder how to report what they found. Every project ships
 @file{SECURITY.md} at its root, added to the §5.2 required set.
 
-@multitable {Acknowledgement target} {An honest figure, stated in days and consistent with hobby pace (§5.1). A modest target that is met beats an ambitious one that is not.}
+@multitable {Acknowledgment target} {An honest figure, stated in days and consistent with hobby pace (§5.1). A modest target that is met beats an ambitious one that is not.}
 @headitem
 @file{SECURITY.md} states
  @tab Detail
@@ -7416,7 +7455,7 @@ Reporting channel
 available, otherwise @code{Mohamed.Hammad@@SpacecraftSoftware.org} (§15), with a
 public key where one is offered. Never a public issue tracker.
 @item
-Acknowledgement target
+Acknowledgment target
  @tab An honest figure, stated in days and consistent with hobby pace (§5.1).
 A modest target that is met beats an ambitious one that is not.
 @item
@@ -7428,7 +7467,7 @@ Supported versions
 version is covered before they invest the effort.
 @item
 Coordinated disclosure
- @tab The embargo the maintainer will honour, and the point at which the
+ @tab The embargo the maintainer will honor, and the point at which the
 finding is published regardless of fix status.
 @item
 Credit
@@ -7545,10 +7584,14 @@ the retirement. Codenames are not recycled.
 
 @node Compliance Checklist
 @chapter §16 — Compliance Checklist (Audit Gate)
-Before finalising @strong{any} Spacecraft Software artifact, mentally
+Before finalizing @strong{any} Spacecraft Software artifact, mentally
 verify:
 
 @itemize
+@item
+☐ @strong{§1.1} Everything an AI or LLM agent wrote --- replies, code,
+comments, documentation, commit messages --- is in American English, unless
+the maintainer explicitly instructed otherwise
 @item
 ☐ @strong{§2} Aerospace/Sci-Fi/AI naming convention applied to all
 @strong{new} identifiers; legacy (pre-v1.2) names preserved unless
@@ -7709,7 +7752,7 @@ repository root, harness-written, with @code{.gitignore} covering it.
 @emph{N/A} for a hand-written artifact
 @item
 ☐ @strong{§17} Development progress tracked and reported continuously as
-the §17.1 labelled-row block — opened by a @code{Project:} title line naming
+the §17.1 labeled-row block — opened by a @code{Project:} title line naming
 the registered project, one 20-cell bar per track, milestone rows then MVP
 then TODO/PLAN/PRD, only the rows that apply, each row ending in a short
 description of its track (TODO as a done/total count); figures count
@@ -7785,7 +7828,7 @@ Category D
 @item
 ☐ @strong{§23} Interface inventory complete across all seven classes; ICD
 present as an @code{Interfaces} node with identity, version, contract, error
-behaviour, stability class, committed schema, and known consumers; breaking
+behavior, stability class, committed schema, and known consumers; breaking
 changes carried in a major version after a deprecation period (§26.3); the ICD
 baselined at G3 --- N/A for a project exposing no interface
 @item
@@ -7806,7 +7849,7 @@ installation verified from each of the three §5.5 package definitions in a clea
 environment before the tag is pushed
 @item
 ☐ @strong{§26} @file{SECURITY.md} present with reporting channel,
-acknowledgement target, scope, supported versions, disclosure terms, and credit
+acknowledgment target, scope, supported versions, disclosure terms, and credit
 policy; advisories published for fixed vulnerabilities and citing the SBOM;
 deprecations announced in @file{CHANGELOG.md}, the ICD, and at run time, with
 the notice period the category requires and a named replacement; support window
