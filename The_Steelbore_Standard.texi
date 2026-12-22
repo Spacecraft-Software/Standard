@@ -2897,7 +2897,7 @@ Role token
  @tab 1.11:1
 @item
 @code{surface-alt}
- @tab Dark Grey
+ @tab Dark Gray
  @tab 1.25:1
 @item
 @code{foreground}

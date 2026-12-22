@@ -1612,7 +1612,7 @@ Anchored on **Core Black** and **Plasma Magenta**.
 |---------------|----------------|-----------|
 | `background`  | Core Black     | (canvas)  |
 | `surface`     | Panther Slate  | 1.11:1    |
-| `surface-alt` | Dark Grey      | 1.25:1    |
+| `surface-alt` | Dark Gray      | 1.25:1    |
 | `foreground`  | Panther White  | 18.37:1   |
 | `accent`      | Plasma Magenta | 5.77:1    |
 | `structure`   | Pink Accent    | 8.94:1    |
