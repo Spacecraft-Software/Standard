@@ -21,6 +21,42 @@ this standard’s name are recorded in the changelog. Versioning of
 project codenames (see §2) and versioning of the standard are separate
 concerns.
 
+## §1.1 — Working Language: American English
+
+**AI and LLM agents MUST use American English in everything they
+write**, unless the maintainer explicitly instructs otherwise. This is
+the default for every agent, model, and harness, and it needs no
+reminder: an agent does not ask which variety to use, and does not
+switch because the surrounding text, a source it read, or its own
+training leans another way.
+
+It covers everything an agent produces:
+
+- **Communication** — chat replies, questions, progress reports,
+  summaries, and messages to people or to other agents.
+
+- **Code** — the identifiers it names, comments, docstrings, log and
+  error messages, CLI help, and user-interface text.
+
+- **Written artifacts** — documentation, specifications, changelogs,
+  commit messages, pull requests, issues, and reviews.
+
+American English means American spelling, vocabulary, and punctuation:
+*color*, *behavior*, *license* (noun and verb), *optimize*, *center*,
+*canceled*. Dates, times, and units are not a language choice; they
+follow §14.
+
+**Only the maintainer lifts the rule**, by an explicit instruction, and
+only for the scope that instruction names. A request for a translation
+or for localized text is such an instruction for that text.
+
+**Text the agent does not own is left as it is:** verbatim quotations,
+license texts and upstream files (§4.2), proper names, and identifiers
+already fixed by an existing API, file format, or protocol. Existing
+prose in another variety is corrected when it is next edited; this
+section does not require a separate conversion pass. Human contributors
+are encouraged, not required, to follow it.
+
 ## Changelog
 
 The full version history of this standard lives in `CHANGELOG.md` at the
@@ -29,7 +65,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.22**, updated 2026-12-18 (§14: UTC, ISO
+This document is **version 2.23**, updated 2026-12-22 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -3780,7 +3816,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.22 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.23 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
@@ -4432,6 +4468,10 @@ stops receiving commits:
 # §16 — Compliance Checklist (Audit Gate)
 
 Before finalising **any** Spacecraft Software artifact, mentally verify:
+
+- [ ] **§1.1** Everything an AI or LLM agent wrote — replies, code,
+  comments, documentation, commit messages — is in American English,
+  unless the maintainer explicitly instructed otherwise
 
 - [ ] **§2** Aerospace/Sci-Fi/AI naming convention applied to all
   **new** identifiers; legacy (pre-v1.2) names preserved unless

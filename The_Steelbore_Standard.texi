@@ -5,11 +5,11 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.22
+@settitle The Steelbore Standard 2.23
 @c %**end of header
 
-@set VERSION 2.22
-@set UPDATED 2026-12-18
+@set VERSION 2.23
+@set UPDATED 2026-12-22
 @set SUBDOMAIN https://Standard.SpacecraftSoftware.org/
 
 @copying
@@ -54,7 +54,7 @@ Maintained by Mohamed Hammad
 @end ifnottex
 
 @menu
-* Preamble::                    §1 — Preamble and changelog.
+* Preamble::                    §1 — Preamble, working language, changelog.
 * Naming Convention::           §2 — Aerospace, Sci-Fi & AI naming.
 * Priority Hierarchy::          §3 — Non-negotiable priority order.
 * Licensing::                   §4 — Licensing & compliance.
@@ -109,8 +109,47 @@ Versioning of project codenames (see §2) and versioning of the standard
 are separate concerns.
 
 @menu
+* Working Language::
 * Changelog::
 @end menu
+
+@node Working Language
+@section §1.1 — Working Language: American English
+@strong{AI and LLM agents MUST use American English in everything they
+write}, unless the maintainer explicitly instructs otherwise. This is the
+default for every agent, model, and harness, and it needs no reminder: an
+agent does not ask which variety to use, and does not switch because the
+surrounding text, a source it read, or its own training leans another way.
+
+It covers everything an agent produces:
+
+@itemize
+@item
+@strong{Communication} --- chat replies, questions, progress reports,
+summaries, and messages to people or to other agents.
+@item
+@strong{Code} --- the identifiers it names, comments, docstrings, log and
+error messages, CLI help, and user-interface text.
+@item
+@strong{Written artifacts} --- documentation, specifications, changelogs,
+commit messages, pull requests, issues, and reviews.
+@end itemize
+
+American English means American spelling, vocabulary, and punctuation:
+@emph{color}, @emph{behavior}, @emph{license} (noun and verb),
+@emph{optimize}, @emph{center}, @emph{canceled}. Dates, times, and units
+are not a language choice; they follow §14.
+
+@strong{Only the maintainer lifts the rule}, by an explicit instruction,
+and only for the scope that instruction names. A request for a translation
+or for localized text is such an instruction for that text.
+
+@strong{Text the agent does not own is left as it is:} verbatim quotations,
+license texts and upstream files (§4.2), proper names, and identifiers
+already fixed by an existing API, file format, or protocol. Existing prose
+in another variety is corrected when it is next edited; this section does
+not require a separate conversion pass. Human contributors are encouraged,
+not required, to follow it.
 
 @node Changelog
 @section Changelog
@@ -7549,6 +7588,10 @@ Before finalising @strong{any} Spacecraft Software artifact, mentally
 verify:
 
 @itemize
+@item
+☐ @strong{§1.1} Everything an AI or LLM agent wrote --- replies, code,
+comments, documentation, commit messages --- is in American English, unless
+the maintainer explicitly instructed otherwise
 @item
 ☐ @strong{§2} Aerospace/Sci-Fi/AI naming convention applied to all
 @strong{new} identifiers; legacy (pre-v1.2) names preserved unless
