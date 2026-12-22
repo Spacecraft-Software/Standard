@@ -35,7 +35,7 @@ Build commands, the versioning policy, and the two-repo change workflow are in
 "The Steelbore Standard" is the canonical, current name. It was briefly renamed
 to "The Spacecraft Software Standard" at v1.7 and **reinstated at v1.8**; the
 standard's name is deliberately decoupled from the umbrella's, so a future
-rebrand of the organisation does not rename the document. The umbrella is
+rebrand of the organization does not rename the document. The umbrella is
 Spacecraft Software; the OS line keeps the Steelbore name; so does this.
 
 ## Self-application
