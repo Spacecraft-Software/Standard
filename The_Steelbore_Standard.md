@@ -65,7 +65,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.23**, updated 2026-12-22 (§14: UTC, ISO
+This document is **version 2.24**, updated 2026-12-26 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -916,6 +916,26 @@ This is codification of existing practice rather than a new constraint:
 and `caliper` already carry the three `.editorconfig` keys. What §6.5
 adds is that the convention is now uniform and enforced rather than
 rediscovered one repository at a time.
+
+## §6.6 — Local Checks for Private Repositories (Non-Negotiable)
+
+GitHub charges for hosted automation in private repositories. A private
+repository therefore runs its checks on machines Spacecraft Software
+controls, and never on GitHub-hosted runners.
+
+**Mandatory rules — violation blocks shipping:**
+
+| Rule | Detail |
+|----|----|
+| No GitHub-hosted runs | A private repository shall not run a GitHub Actions workflow on a GitHub-hosted runner, and shall not use any other billed GitHub service to check, build, or release it. |
+| Self-hosted runners | A private repository may run workflows on self-hosted runners that Spacecraft Software controls. Every workflow that can run shall then name only such runners. A repository with no self-hosted runner shall have GitHub Actions turned off in its settings. |
+| Documented workflows | A private repository may keep workflow files that are turned off, and document what they would do if the repository became public. |
+| One command | The repository shall provide one command that runs every check this Standard requires of it, and its `AGENTS.md` shall name that command. |
+| Pass before it ships | The command shall pass on a commit before that commit is merged or released. The pull request records that it passed, and on which commit. A tracked Git hook may call the command, but does not replace the record: hooks are opt-in per clone. |
+| Reading “CI” | Wherever this Standard says that CI runs, gates, or fails on something, a private repository meets that requirement with this command. This includes §4.3, §5.6, and §6.5. |
+
+Public repositories are not affected. A repository that becomes private
+shall meet this section when it does.
 
 ————————————————————————
 
@@ -3816,7 +3836,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.23 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.24 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
@@ -4555,6 +4575,10 @@ Before finalizing **any** Spacecraft Software artifact, mentally verify:
   present at the repository root; CI fails on a CR byte in a tracked
   text file; CRLF exceptions (vendored upstream, `cmd.exe` scripts)
   pinned explicitly in `.gitattributes`
+
+- [ ] **§6.6** A private repository runs nothing on GitHub-hosted
+  runners; one command, named in `AGENTS.md`, runs every check locally,
+  and the pull request records that it passed
 
 - [ ] **§7** Shell scripts are POSIX-compatible; Nushell/Ion native
   variants provided where shell-native idioms are required; no Bashisms
