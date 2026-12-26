@@ -81,7 +81,7 @@ jobs:
       - name: Validate skill references
         run: |
           python3 .construct/.github/check-skill-refs.py \
-            --catalogue .construct \
+            --catalog .construct \
             --no-version-check \
             The_Steelbore_Standard.texi The_Steelbore_Standard.md
 
