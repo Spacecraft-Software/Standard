@@ -1533,8 +1533,8 @@ uniform and enforced rather than rediscovered one repository at a time.
 @section §6.6 --- Local Checks for Private Repositories (Non-Negotiable)
 
 GitHub charges for hosted automation in private repositories. A private
-repository therefore runs its checks locally, on a machine Spacecraft Software
-controls, and never on GitHub.
+repository therefore runs its checks on machines Spacecraft Software controls,
+and never on GitHub-hosted runners.
 
 @strong{Mandatory rules --- violation blocks shipping:}
 
@@ -1543,10 +1543,20 @@ controls, and never on GitHub.
 Rule
  @tab Detail
 @item
-No automation on GitHub
- @tab A private repository MUST NOT have a GitHub Actions workflow that can
-run, whether on a GitHub-hosted or a self-hosted runner, and MUST NOT use any
-other billed GitHub service to check, build, or release it.
+No GitHub-hosted runs
+ @tab A private repository MUST NOT run a GitHub Actions workflow on a
+GitHub-hosted runner, and MUST NOT use any other billed GitHub service to
+check, build, or release it.
+@item
+Self-hosted runners
+ @tab A private repository MAY run workflows on self-hosted runners that
+Spacecraft Software controls. Every workflow that can run MUST then name only
+such runners. A repository with no self-hosted runner MUST have GitHub Actions
+turned off in its settings.
+@item
+Documented workflows
+ @tab A private repository MAY keep workflow files that are turned off, and
+document what they would do if the repository became public.
 @item
 One command
  @tab The repository MUST provide one command that runs every check this
@@ -7716,7 +7726,7 @@ with a newline; @code{.gitattributes} (@code{* text=auto eol=lf}) and
 a CR byte in a tracked text file; CRLF exceptions (vendored upstream,
 @code{cmd.exe} scripts) pinned explicitly in @code{.gitattributes}
 @item
-☐ @strong{§6.6} A private repository runs no GitHub Actions workflow; one
+☐ @strong{§6.6} A private repository runs nothing on GitHub-hosted runners; one
 command, named in @code{AGENTS.md}, runs every check locally, and the pull
 request records that it passed
 @item
