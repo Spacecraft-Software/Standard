@@ -3124,8 +3124,9 @@ implementation status of key milestones.
 The reporting rules are in the Construct skill
 `spacecraft-tldr-summary`, also called `tldr`
 (<https://github.com/Spacecraft-Software/Construct>). The skill is
-normative for this chapter. Until v2.24, the rules were §17.1 through
-§17.5 of this document, and the skill keeps those numbers as labels.
+normative for the three obligations below; its other report-writing
+guidance is advisory. Until v2.24, the rules were §17.1 through §17.5 of
+this document, and the skill keeps those numbers as labels.
 
 - An agent or developer shall report progress as the labeled-row block
   that the skill defines: at the start of a task, at each finished

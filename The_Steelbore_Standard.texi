@@ -5,7 +5,7 @@
 @setfilename The_Steelbore_Standard.info
 @documentencoding UTF-8
 @documentlanguage en
-@settitle The Steelbore Standard 2.24
+@settitle The Steelbore Standard 2.25
 @c %**end of header
 
 @set VERSION 2.25
@@ -5487,7 +5487,7 @@ with open(os.path.join(ev["cwd"], ".agent-log.jsonl"), "a",
 
 When implementing features or writing code based on a Product Requirements Document (PRD) or project plan, coding assistants and developers must continuously track and report progress. This reporting ensures transparency, early detection of drift, and alignment on the implementation status of key milestones.
 
-The reporting rules are in the Construct skill @code{spacecraft-tldr-summary}, also called @code{tldr} (@url{https://github.com/Spacecraft-Software/Construct}). The skill is normative for this chapter. Until v2.24, the rules were §17.1 through §17.5 of this document, and the skill keeps those numbers as labels.
+The reporting rules are in the Construct skill @code{spacecraft-tldr-summary}, also called @code{tldr} (@url{https://github.com/Spacecraft-Software/Construct}). The skill is normative for the three obligations below; its other report-writing guidance is advisory. Until v2.24, the rules were §17.1 through §17.5 of this document, and the skill keeps those numbers as labels.
 
 @itemize
 @item
