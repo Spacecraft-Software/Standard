@@ -65,7 +65,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.25**, updated 2026-12-28 (§14: UTC, ISO
+This document is **version 2.26**, updated 2026-12-29 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -3115,28 +3115,9 @@ the model anything, and omits `model` if the transcript never names one:
 
 # §17 — Development Progress Tracking & Reporting
 
-When implementing features or writing code based on a Product
-Requirements Document (PRD) or project plan, coding assistants and
-developers must continuously track and report progress. This reporting
-ensures transparency, early detection of drift, and alignment on the
-implementation status of key milestones.
-
-The reporting rules are in the Construct skill
-`spacecraft-tldr-summary`, also called `tldr`
-(<https://github.com/Spacecraft-Software/Construct>). The skill is
-normative for the three obligations below; its other report-writing
-guidance is advisory. Until v2.24, the rules were §17.1 through §17.5 of
-this document, and the skill keeps those numbers as labels.
-
-- An agent or developer shall report progress as the labeled-row block
-  that the skill defines: at the start of a task, at each finished
-  milestone, and at the end of the turn.
-
-- Every turn that hands control back to the user shall end with the
-  two-line `TL;DR:` block that the skill defines.
-
-- `PRD.md`, `PLAN.md`, and `TODO.md`, where a project keeps them, shall
-  follow the tracking-document format that the skill defines.
+It is preferred that a turn of work end with a short checklist of what
+is done and what remains, and a brief summary. When the user or a loaded
+skill gives a more detailed format, follow that one.
 
 ————————————————————————
 
@@ -3572,7 +3553,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.25 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.26 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
@@ -3586,8 +3567,8 @@ conformance failure, but an inaccurate one is.
 # §20 — Requirements Engineering
 
 Code cannot be verified against an intention that was never written
-down. §17 already assumes a PRD or plan exists and tracks progress
-against it, but this standard has never said what such a document
+down. Progress reporting already assumes a PRD or plan exists and tracks
+work against it, but this standard has never said what such a document
 contains, how a requirement is worded, or how one is identified. This
 chapter supplies that, scaled by assurance category (§19.3) so that a
 Category D skill owes nothing and a Category A bootloader owes a
@@ -3612,8 +3593,9 @@ requirement list in `AGENTS.md` instead, where the agent that implements
 against it will actually load it.
 
 **Requirements are not the plan.** `TODO`, `PLAN`, and the milestone
-rows of §17 sequence the work; the requirement set states the
-obligation. A requirement is not deleted because it slipped a milestone.
+rows of a progress report sequence the work; the requirement set states
+the obligation. A requirement is not deleted because it slipped a
+milestone.
 
 ## §20.2 — Verbal Forms
 
@@ -3654,9 +3636,9 @@ missing any of them does not pass G1:
 |----|----|
 | Rationale | Why this is required. One sentence. A requirement whose rationale cannot be written is a design decision in disguise and belongs in the design record. |
 | Source | The need it satisfies, an upstream standard, a platform constraint, or a clause of this standard. |
-| Priority | `mandatory` / `expected` / `optional`. Drives what MVP means in §17. Only `mandatory` and `expected` count toward the §17 figures; `optional` never does. |
+| Priority | `mandatory` / `expected` / `optional`. Drives what MVP means for progress figures. Only `mandatory` and `expected` count toward those figures; `optional` never does. |
 | Verification method | One of the four methods in §21.1, chosen when the requirement is written, not after the code exists and the cheapest evidence is obvious. |
-| Status | `draft` / `baselined` / `implemented` / `verified` / `withdrawn`. The denominator of the §17 progress figures. |
+| Status | `draft` / `baselined` / `implemented` / `verified` / `withdrawn`. The denominator of the progress figures. |
 
 ## §20.4 — The Characteristics Gate
 
@@ -3829,7 +3811,7 @@ a build artifact:
 | Generated, never hand-maintained | The matrix is produced by tooling from the source and the requirement set, on every CI run. |
 | Orphans block release | A baselined requirement with no evidence marker, or a marker citing an identifier absent from the requirement set, fails CI. These are the two failure modes traceability exists to catch: work that was specified and never done, and evidence citing a requirement that was withdrawn or mistyped. |
 | Shipped as an artifact | The matrix accompanies the release (§25.3), so the state of verification at that version is recoverable later without rebuilding. |
-| Feeds §17 | The verified fraction of the baselined requirement set is the denominator-backed figure behind the §17 progress bars. |
+| Feeds progress reporting | The verified fraction of the baselined requirement set is the denominator-backed figure behind the progress bars. |
 
 ## §21.4 — Independence Without a Second Engineer
 
@@ -3931,8 +3913,8 @@ Margin is the headroom remaining: `(ceiling - measured) / ceiling`.
 | **Exceeded — negative** | A defect, filed as an anomaly (§25.2) at the severity the resource warrants. For a hard platform limit it is always S1. |
 
 **Margins are reported, not just measured.** Where a project reports
-progress under §17, the margin band accompanies it, so that erosion is
-visible in the same block as completion:
+progress, the margin band accompanies it, so that erosion is visible in
+the same block as completion:
 
     BUDGET: binary 3.4 MiB / 4.0 MiB (15% margin, amber)
 
@@ -4388,8 +4370,9 @@ Before finalizing **any** Spacecraft Software artifact, mentally verify:
   repository root, harness-written, with `.gitignore` covering it. *N/A*
   for a hand-written artifact
 
-- [ ] **§17** Progress blocks, the closing `TL;DR:` block, and `PRD.md`,
-  `PLAN.md`, and `TODO.md` follow the `spacecraft-tldr-summary` skill
+- [ ] **§17** (preference) A turn of work ends with a short checklist
+  and a brief summary, or follows the more detailed format that the user
+  or a loaded skill gives
 
 - [ ] **§18** Accessible mode implemented and off by default; §18.1
   toggle honored with correct precedence; status never color-only; no
@@ -4493,7 +4476,6 @@ skipping it.
 | Task | Load this skill |
 |----|----|
 | Writing any Rust code | `microsoft-rust-guidelines` |
-| Reporting results or progress (§17) | `spacecraft-tldr-summary` |
 | Writing any TypeScript (§3.1.1) | `spacecraft-typescript-guidelines` |
 | Writing or reviewing shell scripts | `spacecraft-cli-shell` + `spacecraft-cli-preference` |
 | Generating DOCX / ODT / PDF on demand | `spacecraft-document-format` |
