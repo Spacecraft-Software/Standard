@@ -6781,8 +6781,8 @@ the measurement.
 warrants. For a hard platform limit it is always S1.
 @end multitable
 
-@strong{Margins are reported, not just measured.} Where a project reports
-progress, the margin band accompanies it, so that erosion is visible
+@strong{Margins are reported, not just measured.} Where a project has
+measured budgets and reports progress, the margin band accompanies it, so that erosion is visible
 in the same block as completion:
 
 @example
