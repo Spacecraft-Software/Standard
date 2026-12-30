@@ -65,7 +65,7 @@ repository](https://github.com/Spacecraft-Software/Standard), newest
 entry first. It is kept out of this document so the standard reads as
 the rules *in force* rather than the record of how they got there.
 
-This document is **version 2.26**, updated 2026-12-29 (§14: UTC, ISO
+This document is **version 2.27**, updated 2026-12-30 (§14: UTC, ISO
 8601). The skill encoding of the standard keeps a parallel history in
 `spacecraft-steelbore-standard/references/CHANGELOG.md` in the
 [Construct
@@ -2283,6 +2283,14 @@ way a platform light preference cannot be answered by lifting a token —
 it can only be answered by rendering a different palette, and §11.4 has
 to be read precisely for that to be legal.
 
+**Where each light palette applies.** A light preference renders the
+light counterpart that `[resolution.pair]` gives the project’s palette:
+`steelbore-dawn` for Modern, including where the project declares no
+palette. `steelbore-navywhite` applies in two cases: as the counterpart
+of Classic, which has no light palette of its own, and as
+`[meta] default-light-theme` where a platform has room for only one
+light theme for the whole family.
+
 **Switching is not mixing.** §11.4 forbids *combining* tokens from two
 palettes in one interface, because the contrast guarantees are computed
 per-palette and do not survive mixing. A color-scheme switch combines
@@ -3553,7 +3561,7 @@ A project claims conformance in `README.md`, in one line, naming the
 standard version, the category, and whether the claim is full or
 tailored:
 
-    Conforms to The Steelbore Standard v2.26 --- Category B, tailored
+    Conforms to The Steelbore Standard v2.27 --- Category B, tailored
     (§22, §23; see COMPLIANCE.md).
 
 **Full conformance** means every applicable clause is applied and the
